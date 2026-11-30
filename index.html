@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P7M Zone • Resend Mail Dispatcher</title>
+  <style>
+    :root {
+      --bg: #030406;
+      --card: rgba(16, 20, 30, 0.78);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: radial-gradient(circle at top right, #0f172a, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      border-radius: 18px;
+      padding: 2px;
+      background: linear-gradient(90deg, #ff0080, #7928ca, #0070f3, #00dfd8, #ff0080);
+      background-size: 300% 300%;
+      animation: glow 8s linear infinite;
+    }
+    @keyframes glow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+    .panel {
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    h1 { font-size: 1.15rem; margin: 0; letter-spacing: 0.4px; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    input, textarea, select {
+      width: 100%;
+      background: rgba(5, 8, 15, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    textarea { min-height: 110px; resize: vertical; }
+    .file-box {
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.05);
+      padding: 12px;
+      border-radius: 10px;
+    }
+    .row-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    button {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-send {
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      color: #fff;
+    }
+    .btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-clear {
+      flex: 0 0 auto;
+      background: rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+    .logs {
+      margin-top: 18px;
+      background: #020305;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 0.8rem;
+    }
+    .log-item { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .ok { color: var(--ok); }
+    .err { color: var(--err); }
+    .info { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <header>
+        <h1>P7M Zone • Mail Dispatcher</h1>
+        <span class="badge" id="statusBadge">Ready</span>
+      </header>
+
+      <div class="grid">
+        <div class="field">
+          <label>Resend API Key *</label>
+          <input type="password" id="apiKey" placeholder="re_xxxxxxxxx" />
+        </div>
+        <div class="field">
+          <label>From Address (Verified Domain or Test) *</label>
+          <input type="text" id="fromEmail" value="onboarding@resend.dev" placeholder="P7M <noreply@yourdomain.com>" />
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label>Reply-To (Optional)</label>
+          <input type="email" id="replyTo" placeholder="support@yourdomain.com" />
+        </div>
+        <div class="field">
+          <label>Delay Between Emails (Seconds)</label>
+          <input type="number" id="delaySec" value="1.5" min="0.5" step="0.5" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Recipient List (One email per line or comma-separated) *</label>
+        <textarea id="toList" placeholder="customer1@gmail.com&#10;customer2@yahoo.com"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Subject Line *</label>
+        <input type="text" id="subject" placeholder="Important Document / Invoice" />
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label>Body Format</label>
+          <select id="bodyType">
+            <option value="html">HTML Content</option>
+            <option value="text">Plain Text</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Custom Attachment Filename (Optional)</label>
+          <input type="text" id="customFileName" placeholder="e.g. Invoice_2026.pdf" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Attachment Upload (PDF, DOC, PNG, ZIP — Max ~25MB)</label>
+        <div class="file-box">
+          <input type="file" id="attachmentFile" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Email Body *</label>
+        <textarea id="bodyContent" placeholder="<p>Hello,</p><p>Please find your document attached.</p>"></textarea>
+      </div>
+
+      <div class="row-actions">
+        <button class="btn-send" id="sendBtn" onclick="startDispatch()">Send Emails</button>
+        <button class="btn-clear" onclick="clearLogs()">Clear Logs</button>
+      </div>
+
+      <div class="logs" id="logBox">
+        <div class="log-item info">System initialized. Paste API key and recipients to begin.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Auto-save API key & From address locally in your mobile browser
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('p7m_api_key')) document.getElementById('apiKey').value = localStorage.getItem('p7m_api_key');
+      if (localStorage.getItem('p7m_from')) document.getElementById('fromEmail').value = localStorage.getItem('p7m_from');
+    });
+
+    function addLog(msg, type = 'info') {
+      const box = document.getElementById('logBox');
+      const div = document.createElement('div');
+      div.className = `log-item ${type}`;
+      div.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      box.prepend(div);
+    }
+
+    function clearLogs() {
+      document.getElementById('logBox').innerHTML = '';
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = error => reject(error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+    async function startDispatch() {
+      const apiKey = document.getElementById('apiKey').value.trim();
+      const from = document.getElementById('fromEmail').value.trim();
+      const replyTo = document.getElementById('replyTo').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const bodyType = document.getElementById('bodyType').value;
+      const bodyContent = document.getElementById('bodyContent').value.trim();
+      const customFileName = document.getElementById('customFileName').value.trim();
+      const delayMs = (parseFloat(document.getElementById('delaySec').value) || 1) * 1000;
+      const rawRecipients = document.getElementById('toList').value;
+      const fileInput = document.getElementById('attachmentFile');
+
+      if (!apiKey || !from || !subject || !bodyContent || !rawRecipients.trim()) {
+        addLog('Please fill in all required (*) fields.', 'err');
+        return;
+      }
+
+      localStorage.setItem('p7m_api_key', apiKey);
+      localStorage.setItem('p7m_from', from);
+
+      const recipients = rawRecipients
+        .split(/[\n,]+/)
+        .map(e => e.trim())
+        .filter(e => e.includes('@'));
+
+      if (recipients.length === 0) {
+        addLog('No valid email addresses found in recipient list.', 'err');
+        return;
+      }
+
+      const sendBtn = document.getElementById('sendBtn');
+      const badge = document.getElementById('statusBadge');
+      sendBtn.disabled = true;
+
+      let attachments = [];
+      if (fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        addLog(`Encoding attachment: ${file.name}...`, 'info');
+        const base64Data = await fileToBase64(file);
+        attachments.push({
+          filename: customFileName || file.name,
+          content: base64Data
+        });
+      }
+
+      addLog(`Starting dispatch to ${recipients.length} recipient(s)...`, 'info');
+
+      for (let i = 0; i < recipients.length; i++) {
+        const to = recipients[i];
+        badge.textContent = `Sending ${i + 1}/${recipients.length}`;
+
+        const payload = {
+          from: from,
+          to: [to],
+          subject: subject,
+          [bodyType]: bodyContent
+        };
+
+        if (replyTo) payload.reply_to = replyTo;
+        if (attachments.length > 0) payload.attachments = attachments;
+
+        try {
+          // Uses Netlify _redirects proxy (/api/emails -> https://api.resend.com/emails)
+          const res = await fetch('/api/emails', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${apiKey}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const data = await res.json();
+
+          if (res.ok) {
+            addLog(`SUCCESS -> ${to} (ID: ${data.id})`, 'ok');
+          } else {
+            addLog(`FAILED -> ${to}: ${data.message || JSON.stringify(data)}`, 'err');
+          }
+        } catch (err) {
+          addLog(`NETWORK ERROR -> ${to}: ${err.message}`, 'err');
+        }
+
+        if (i < recipients.length - 1) {
+          await sleep(delayMs);
+        }
+      }
+
+      badge.textContent = 'Completed';
+      sendBtn.disabled = false;
+      addLog('All tasks finished.', 'info');
+    }
+  </script>
+</body>
+</html>
