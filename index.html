@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P7M Zone • Multi-API & Matrix Reputation Dispatcher</title>
+  <title>P7M Zone • Smart Analyzer & Variation Dispatcher</title>
   <style>
     :root {
       --bg: #030406;
-      --card: rgba(15, 20, 32, 0.85);
+      --card: rgba(15, 20, 32, 0.84);
       --border: rgba(255, 255, 255, 0.12);
       --text: #f1f5f9;
       --muted: #94a3b8;
@@ -25,7 +25,7 @@
       min-height: 100vh;
     }
     .frame {
-      max-width: 840px;
+      max-width: 820px;
       margin: 0 auto;
       padding: 2px;
       border-radius: 18px;
@@ -72,7 +72,7 @@
       margin-bottom: 6px;
       font-weight: 600;
     }
-    input, textarea, select {
+    input, textarea {
       width: 100%;
       background: rgba(4, 7, 14, 0.88);
       border: 1px solid var(--border);
@@ -82,8 +82,8 @@
       font-size: 0.9rem;
       outline: none;
     }
-    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
-    textarea { min-height: 90px; resize: vertical; }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 95px; resize: vertical; }
     .box {
       background: rgba(6, 10, 18, 0.75);
       border: 1px solid var(--border);
@@ -99,8 +99,9 @@
     }
     .analysis-out {
       font-size: 0.82rem;
-      line-height: 1.55;
-      background: rgba(2, 4, 9, 0.72);
+      line-height: 1.5;
+      color: var(--text);
+      background: rgba(2, 4, 9, 0.7);
       border-radius: 8px;
       padding: 10px 12px;
       border: 1px solid rgba(255,255,255,0.06);
@@ -153,21 +154,20 @@
     }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
     button {
-      padding: 12px 15px;
+      padding: 12px 16px;
       border: none;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
-    .btn-tools {
-      background: rgba(56, 189, 248, 0.15);
+    .btn-analyze {
+      background: rgba(56, 189, 248, 0.16);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.38);
+      border: 1px solid rgba(56, 189, 248, 0.4);
     }
     .btn-primary {
       flex: 1;
-      min-width: 160px;
       background: linear-gradient(135deg, #0284c7, #6366f1);
       color: #fff;
     }
@@ -182,7 +182,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
-      max-height: 260px;
+      max-height: 250px;
       overflow-y: auto;
       font-family: monospace;
       font-size: 0.8rem;
@@ -198,7 +198,7 @@
   <div class="frame">
     <div class="panel">
       <div class="top">
-        <h1>P7M Zone • Multi-API & Matrix Reputation Engine</h1>
+        <h1>P7M Zone • Analyzer & Variation Sender</h1>
         <span class="pill" id="statusPill">Ready</span>
       </div>
 
@@ -208,28 +208,14 @@
           <input type="password" id="apiKey" placeholder="re_xxxxxxxxx" />
         </div>
         <div class="field">
-          <label>Verified Sending Email *</label>
+          <label>Verified Sending Email (Domain) *</label>
           <input type="text" id="fromEmail" value="mail@vpn-servic.site" />
         </div>
       </div>
 
       <div class="grid">
         <div class="field">
-          <label>Reputation / Hygiene Engine Mode</label>
-          <select id="repMode">
-            <option value="multi_api">Multi-API Backup (Google DNS → Cloudflare DNS → Local MX/Risk)</option>
-            <option value="random_matrix">Random Matrix Reputation (Per-Contact Matrix + Local Hygiene)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Optional External Lookup Key (Abstract / Custom)</label>
-          <input type="password" id="extApiKey" placeholder="Optional — auto-falls back if empty" />
-        </div>
-      </div>
-
-      <div class="grid">
-        <div class="field">
-          <label>Sender Display Names (Comma-separated)</label>
+          <label>Sender Display Names (Comma-separated for rotation)</label>
           <input type="text" id="senderNames" value="P7M Dispatch, Client Desk, Account Notice, Service Team" />
         </div>
         <div class="field">
@@ -239,13 +225,13 @@
       </div>
 
       <div class="field">
-        <label>Contract / Recipient List (email or email,Name,Company) *</label>
+        <label>Contract / Recipient List (Supports: email or email,Name,Company) *</label>
         <textarea id="recipients" placeholder="alex@gmail.com,Alex Rivera,Acme Corp&#10;maria@company.com,Maria Lopez,Northstar"></textarea>
       </div>
 
       <div class="field">
         <label>Subject Line * (Supports {{name}}, {{company}}, {{ref}})</label>
-        <input type="text" id="subject" placeholder="Document & Agreement Update for {{company}} ({{ref}})" />
+        <input type="text" id="subject" placeholder="Agreement & Document Update for {{company}} ({{ref}})" />
       </div>
 
       <div class="field">
@@ -266,35 +252,24 @@
       </div>
 
       <div class="field">
-        <label>Manual Context / Trust Note (Readable Plain Text — Supports {{name}}, {{company}}, {{ref}})</label>
-        <textarea id="manualContext" style="min-height: 70px;" placeholder="Sent via vpn-servic.site. Reply directly to this message if you need assistance."></textarea>
+        <label>Manual Context / Reputation Note (Plain Readable Text — Supports {{name}}, {{company}}, {{ref}})</label>
+        <textarea id="manualContext" style="min-height: 70px;" placeholder="Sent via vpn-servic.site. If you have questions regarding this notice, reply directly to this email."></textarea>
       </div>
 
       <div class="box">
-        <div class="box-title">Pre-Send Analyzer & Multi-API DNS Status</div>
+        <div class="box-title">Pre-Send List, Attachment & Content Analysis</div>
         <div class="analysis-out" id="analysisBox">
-          Run <strong>Analyze List & Content</strong> or <strong>Check DNS (Multi-API)</strong> to inspect readiness.
+          Click <strong>Analyze Before Send</strong> to inspect recipient count, domains, attachment safety, and subject/body risk signals.
         </div>
       </div>
 
       <div class="box">
-        <div class="box-title">Feature Toggles (Test ON/OFF Individually)</div>
+        <div class="box-title">Variation & Deliverability Toggles (ON/OFF Test Matrix)</div>
 
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>1. Multi-API DNS & MX Pre-Check</strong>
-            <span>Queries Google DNS, falls back to Cloudflare DNS if needed, and checks recipient MX/hygiene.</span>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="tglApiCheck" checked />
-            <span class="slider"></span>
-          </label>
-        </div>
-
-        <div class="toggle-row">
-          <div class="toggle-info">
-            <strong>2. Per-Recipient Personalization & Spin</strong>
-            <span>Replaces placeholders and varies greetings/closings cleanly per contact.</span>
+            <strong>1. Per-Recipient Personalization & Spin</strong>
+            <span>Replaces {{name}}/{{company}}/{{ref}} and rotates clean greetings/closings per contact.</span>
           </div>
           <label class="switch">
             <input type="checkbox" id="tglPersonalize" checked />
@@ -304,8 +279,8 @@
 
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>3. Sender Display Name Rotation</strong>
-            <span>Rotates display names on your verified sending address.</span>
+            <strong>2. Sender Display Name Rotation</strong>
+            <span>Cycles through your Sender Display Names while keeping the verified domain constant.</span>
           </div>
           <label class="switch">
             <input type="checkbox" id="tglSenderRot" checked />
@@ -315,8 +290,8 @@
 
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>4. Subject Reference Code</strong>
-            <span>Appends (Ref #XXXXXX) when {{ref}} is not already in the subject.</span>
+            <strong>3. Subject Clean Reference Tag</strong>
+            <span>Adds a clean short code like (Ref #4K9P) if {{ref}} is not already in the subject.</span>
           </div>
           <label class="switch">
             <input type="checkbox" id="tglSubTag" checked />
@@ -326,8 +301,8 @@
 
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>5. Attachment Filename Variation</strong>
-            <span>Adds a short random tag before the extension without altering file bytes.</span>
+            <strong>4. Attachment Filename Variation</strong>
+            <span>Appends a short random tag before the extension (e.g. Contract_Packet_m3x9.pdf).</span>
           </div>
           <label class="switch">
             <input type="checkbox" id="tglFileTag" />
@@ -337,8 +312,8 @@
 
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>6. Safe Text/HTML Comment Padding</strong>
-            <span>Appends a unique comment only to text/HTML files; keeps binary files untouched.</span>
+            <strong>5. Safe Text/HTML Comment Padding</strong>
+            <span>Appends a unique HTML/text comment only to text/HTML files; leaves binary PDFs/ZIPs untouched.</span>
           </div>
           <label class="switch">
             <input type="checkbox" id="tglTextPad" />
@@ -348,8 +323,8 @@
 
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>7. Dispatch Header (X-Contract-Ref)</strong>
-            <span>Adds a unique X-Contract-Ref header per email.</span>
+            <strong>6. Tracking Header (X-Contract-Ref)</strong>
+            <span>Attaches a unique X-Contract-Ref header per message for header inspection.</span>
           </div>
           <label class="switch">
             <input type="checkbox" id="tglHeader" checked />
@@ -359,29 +334,22 @@
       </div>
 
       <div class="actions">
-        <button class="btn-tools" onclick="analyzeListAndContent()">Analyze List & Content</button>
-        <button class="btn-tools" onclick="runMultiApiDnsCheck()">Check DNS (Multi-API)</button>
-        <button class="btn-primary" id="sendBtn" onclick="dispatchBatch()">Send Emails</button>
+        <button class="btn-analyze" onclick="analyzeInputs()">Analyze Before Send</button>
+        <button class="btn-primary" id="sendBtn" onclick="dispatchAll()">Send Emails</button>
         <button class="btn-secondary" onclick="clearLogs()">Clear Logs</button>
       </div>
 
       <div class="logs" id="logs">
-        <div class="log info">Ready with Multi-API fallback + Random Matrix mode.</div>
+        <div class="log info">Analyzer & Variation Dispatcher ready.</div>
       </div>
     </div>
   </div>
 
   <script>
-    const DISPOSABLE_DOMAINS = new Set([
-      'mailinator.com', 'tempmail.com', 'guerrillamail.com', '10minutemail.com',
-      'throwaway.email', 'yopmail.com', 'sharklasers.com', 'trashmail.com'
-    ]);
-
     window.addEventListener('DOMContentLoaded', () => {
       if (localStorage.getItem('p7m_key')) document.getElementById('apiKey').value = localStorage.getItem('p7m_key');
       if (localStorage.getItem('p7m_from')) document.getElementById('fromEmail').value = localStorage.getItem('p7m_from');
       if (localStorage.getItem('p7m_ctx')) document.getElementById('manualContext').value = localStorage.getItem('p7m_ctx');
-      if (localStorage.getItem('p7m_ext')) document.getElementById('extApiKey').value = localStorage.getItem('p7m_ext');
     });
 
     function logMsg(msg, cls = 'info') {
@@ -413,133 +381,69 @@
 
     function parseContacts(raw) {
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const seen = new Set();
       const contacts = [];
-      let skippedDupes = 0;
-
       for (const line of lines) {
         const parts = line.split(/[,;|]+/).map(p => p.trim());
         const email = parts.find(p => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p));
         if (!email) continue;
-        const lowerEmail = email.toLowerCase();
-        if (seen.has(lowerEmail)) {
-          skippedDupes++;
-          continue;
-        }
-        seen.add(lowerEmail);
-
         const others = parts.filter(p => p !== email);
         const localPart = email.split('@')[0].replace(/[._-]+/g, ' ');
         const inferredName = others[0] || localPart.replace(/\b\w/g, c => c.toUpperCase());
         const domain = email.split('@')[1].toLowerCase();
         const inferredCompany = others[1] || domain.split('.')[0].replace(/\b\w/g, c => c.toUpperCase());
-        contacts.push({ email: lowerEmail, name: inferredName, company: inferredCompany, domain });
+        contacts.push({ email, name: inferredName, company: inferredCompany, domain });
       }
-      return { contacts, skippedDupes };
+      return contacts;
     }
 
-    // Multi-API DNS query with automatic Google -> Cloudflare failover
-    async function queryDnsMultiApi(name, rrType) {
-      const endpoints = [
-        {
-          provider: 'Google DNS',
-          url: `https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${encodeURIComponent(rrType)}`,
-          headers: {}
-        },
-        {
-          provider: 'Cloudflare DoH',
-          url: `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${encodeURIComponent(rrType)}`,
-          headers: { 'Accept': 'application/dns-json' }
-        }
-      ];
-
-      for (const ep of endpoints) {
-        try {
-          const res = await fetch(ep.url, { headers: ep.headers });
-          if (!res.ok) continue;
-          const json = await res.json();
-          if (typeof json.Status === 'number') {
-            return { ok: true, provider: ep.provider, answers: json.Answer || [], status: json.Status };
-          }
-        } catch (_) {
-          // Try next backup endpoint
-        }
-      }
-      return { ok: false, provider: 'None', answers: [], status: -1 };
-    }
-
-    async function runMultiApiDnsCheck() {
-      const fromEmail = document.getElementById('fromEmail').value.trim();
-      const domain = (fromEmail.split('@')[1] || 'vpn-servic.site').trim();
-      logMsg(`Checking DNS records for ${domain} via Multi-API failover...`, 'info');
-
-      const dmarcRes = await queryDnsMultiApi(`_dmarc.${domain}`, 'TXT');
-      const dkimRes = await queryDnsMultiApi(`resend._domainkey.${domain}`, 'TXT');
-      const mxRes = await queryDnsMultiApi(domain, 'MX');
-
-      const hasDmarc = dmarcRes.ok && dmarcRes.answers.length > 0;
-      const hasDkim = dkimRes.ok && dkimRes.answers.length > 0;
-      const hasMx = mxRes.ok && mxRes.answers.length > 0;
-
-      const summary = `
-        <div><strong>Domain Checked:</strong> ${escapeHtml(domain)} (via ${dmarcRes.provider || 'Fallback'})</div>
-        <div><strong>DMARC (_dmarc):</strong> ${hasDmarc ? '<span style="color:#22c55e">Found</span>' : '<span style="color:#f59e0b">Not detected yet</span>'} | <strong>DKIM (resend._domainkey):</strong> ${hasDkim ? '<span style="color:#22c55e">Found</span>' : '<span style="color:#f59e0b">Not detected yet</span>'} | <strong>MX:</strong> ${hasMx ? '<span style="color:#22c55e">Present</span>' : '<span style="color:#94a3b8">None (send-only ok)</span>'}</div>
-      `;
-      document.getElementById('analysisBox').innerHTML = summary;
-      logMsg(`DNS Check complete -> DMARC:${hasDmarc ? 'OK' : 'MISS'}, DKIM:${hasDkim ? 'OK' : 'MISS'}, MX:${hasMx ? 'OK' : 'NONE'}`, 'ok');
-    }
-
-    function analyzeListAndContent() {
-      const { contacts, skippedDupes } = parseContacts(document.getElementById('recipients').value);
+    function analyzeInputs() {
+      const raw = document.getElementById('recipients').value;
       const subject = document.getElementById('subject').value.trim();
       const body = document.getElementById('bodyInput').value.trim();
       const ctx = document.getElementById('manualContext').value.trim();
       const file = document.getElementById('fileInput').files[0];
+      const contacts = parseContacts(raw);
 
-      const disposableCount = contacts.filter(c => DISPOSABLE_DOMAINS.has(c.domain)).length;
+      const domainCounts = {};
+      contacts.forEach(c => {
+        domainCounts[c.domain] = (domainCounts[c.domain] || 0) + 1;
+      });
+      const topDomains = Object.entries(domainCounts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4)
+        .map(([d, cnt]) => `${d} (${cnt})`)
+        .join(', ') || 'None';
+
+      const combined = `${subject} ${body} ${ctx}`;
       const flags = [];
-      if (skippedDupes > 0) flags.push(`${skippedDupes} duplicate address(es) removed`);
-      if (disposableCount > 0) flags.push(`${disposableCount} disposable email domain(s) detected`);
-      if (/^(re:|fwd:|fw:)/i.test(subject)) flags.push('Subject has RE:/FWD: prefix');
-      if (/urgent|act now|free money|winner|click here|guaranteed/i.test(`${subject} ${body} ${ctx}`)) {
-        flags.push('Promotional/spam-trigger keywords found');
+      if (/^(re:|fwd:|fw:)/i.test(subject)) flags.push('Subject starts with RE:/FWD: (can trigger filter scrutiny if not a true reply)');
+      if (/urgent|act now|free money|winner|click here|guaranteed/i.test(combined)) {
+        flags.push('High-pressure promotional/spam keywords detected');
       }
-      if (contacts.length > 20) flags.push('Batch > 20: keep 5s+ delay to protect new domain');
+      if (combined.includes('http://')) flags.push('Unencrypted http:// link detected (prefer https://)');
+      if (contacts.length > 25) flags.push('Batch > 25: use higher delay (5–10s) to protect new-domain reputation');
 
-      const fileInfo = file
-        ? `${file.name} (${(file.size / 1024).toFixed(1)} KB)`
-        : 'No attachment';
+      let fileSummary = 'No attachment selected.';
+      if (file) {
+        const kb = (file.size / 1024).toFixed(1);
+        const isBinary = !file.type.startsWith('text/') && !/\.(html?|txt|csv|svg)$/i.test(file.name);
+        fileSummary = `${file.name} (${kb} KB) — ${isBinary ? 'Binary file (raw bytes preserved)' : 'Text/HTML file (safe for comment padding)'}`;
+      }
 
       document.getElementById('analysisBox').innerHTML = `
-        <div><strong>Clean Contacts:</strong> ${contacts.length} | <strong>Attachment:</strong> ${escapeHtml(fileInfo)}</div>
-        <div><strong>Hygiene & Risk Notes:</strong> ${flags.length ? `<span style="color:#f59e0b">${flags.join(' • ')}</span>` : '<span style="color:#22c55e">Clean list & text signals.</span>'}</div>
+        <div><strong>Valid Contacts:</strong> ${contacts.length} | <strong>Domains:</strong> ${topDomains}</div>
+        <div><strong>Attachment:</strong> ${fileSummary}</div>
+        <div><strong>Content Check:</strong> ${flags.length ? `<span style="color:#f59e0b">${flags.join(' • ')}</span>` : '<span style="color:#22c55e">Clean — no obvious spam-trigger patterns found.</span>'}</div>
       `;
-      logMsg(`Analyzed ${contacts.length} unique contacts.`, 'info');
+      logMsg(`Analyzed ${contacts.length} contacts and ${file ? file.name : '0 attachments'}.`, 'info');
     }
 
-    // Random Matrix profile per contact
-    function generateMatrixProfile(index, total) {
-      const seed = Math.floor(Math.random() * 100000);
-      const openings = ['Hello', 'Hi', 'Greetings', 'Good day'];
-      const closings = ['Best regards,', 'Kind regards,', 'Warm regards,', 'Sincerely,'];
-      const pacingNotes = ['standard', 'steady', 'measured'];
-      return {
-        slot: index + 1,
-        total,
-        matrixCode: `MX-${seed.toString(36).toUpperCase().slice(0, 5)}`,
-        greeting: openings[seed % openings.length],
-        closing: closings[(seed >> 2) % closings.length],
-        pacing: pacingNotes[(seed >> 4) % pacingNotes.length]
-      };
-    }
-
-    function applyPlaceholders(template, contact, ref, matrix) {
+    function applyPlaceholders(template, contact, ref) {
       return template
         .replace(/\{\{name\}\}/gi, contact.name)
         .replace(/\{\{company\}\}/gi, contact.company)
         .replace(/\{\{email\}\}/gi, contact.email)
-        .replace(/\{\{ref\}\}/gi, ref)
-        .replace(/\{\{matrix\}\}/gi, matrix.matrixCode);
+        .replace(/\{\{ref\}\}/gi, ref);
     }
 
     function buildFileName(originalName, customName, addTag) {
@@ -560,8 +464,8 @@
 
       if (safePad && isText) {
         const comment = /\.html?$/i.test(file.name)
-          ? `\n<!-- ref:${ref} -->\n`
-          : `\n# ref:${ref}\n`;
+          ? `\n<!-- id:${ref} -->\n`
+          : `\n# id:${ref}\n`;
         const extra = new TextEncoder().encode(comment);
         const out = new Uint8Array(bytes.length + extra.length);
         out.set(bytes, 0);
@@ -583,13 +487,11 @@
 
     const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-    async function dispatchBatch() {
+    async function dispatchAll() {
       const apiKey = document.getElementById('apiKey').value.trim();
       const fromEmail = document.getElementById('fromEmail').value.trim();
-      const repMode = document.getElementById('repMode').value;
-      const extApiKey = document.getElementById('extApiKey').value.trim();
       const rawNames = document.getElementById('senderNames').value;
-      const { contacts } = parseContacts(document.getElementById('recipients').value);
+      const contacts = parseContacts(document.getElementById('recipients').value);
       const baseSubject = document.getElementById('subject').value.trim();
       const baseBody = document.getElementById('bodyInput').value.trim();
       const manualCtx = document.getElementById('manualContext').value.trim();
@@ -597,7 +499,6 @@
       const delayMs = (parseFloat(document.getElementById('delaySec').value) || 3) * 1000;
       const file = document.getElementById('fileInput').files[0];
 
-      const tApiCheck = document.getElementById('tglApiCheck').checked;
       const tPers = document.getElementById('tglPersonalize').checked;
       const tSender = document.getElementById('tglSenderRot').checked;
       const tSub = document.getElementById('tglSubTag').checked;
@@ -606,16 +507,18 @@
       const tHdr = document.getElementById('tglHeader').checked;
 
       if (!apiKey || !fromEmail || !contacts.length || !baseSubject || !baseBody) {
-        logMsg('Fill in API Key, Verified Sending Email, valid recipients, Subject, and Body.', 'err');
+        logMsg('Missing API Key, Verified Sending Email, valid contacts, Subject, or Body.', 'err');
         return;
       }
 
       localStorage.setItem('p7m_key', apiKey);
       localStorage.setItem('p7m_from', fromEmail);
       localStorage.setItem('p7m_ctx', manualCtx);
-      localStorage.setItem('p7m_ext', extApiKey);
 
       const namePool = rawNames.split(',').map(s => s.trim()).filter(Boolean);
+      const openings = ['Hello', 'Hi', 'Greetings', 'Good day'];
+      const closings = ['Best regards,', 'Kind regards,', 'Warm regards,', 'Sincerely,'];
+
       const btn = document.getElementById('sendBtn');
       const pill = document.getElementById('statusPill');
       btn.disabled = true;
@@ -623,22 +526,7 @@
       for (let i = 0; i < contacts.length; i++) {
         const c = contacts[i];
         const ref = randRef(6);
-        const matrix = generateMatrixProfile(i, contacts.length);
         pill.textContent = `Sending ${i + 1}/${contacts.length}`;
-
-        if (DISPOSABLE_DOMAINS.has(c.domain)) {
-          logMsg(`SKIP -> ${c.email} (disposable domain)`, 'warn');
-          continue;
-        }
-
-        if (tApiCheck || repMode === 'multi_api') {
-          const mxCheck = await queryDnsMultiApi(c.domain, 'MX');
-          const aCheck = mxCheck.answers.length ? mxCheck : await queryDnsMultiApi(c.domain, 'A');
-          if (!aCheck.ok || aCheck.answers.length === 0) {
-            logMsg(`SKIP -> ${c.email} (no MX/A records found via ${aCheck.provider})`, 'warn');
-            continue;
-          }
-        }
 
         let displayName = namePool.length ? namePool[i % namePool.length] : '';
         if (tSender && namePool.length > 1) {
@@ -646,16 +534,18 @@
         }
         const formattedFrom = displayName ? `${displayName} <${fromEmail}>` : fromEmail;
 
-        let subj = tPers ? applyPlaceholders(baseSubject, c, ref, matrix) : baseSubject;
+        let subj = tPers ? applyPlaceholders(baseSubject, c, ref) : baseSubject;
         if (tSub && !subj.includes(ref)) subj = `${subj} (Ref #${ref})`;
 
-        let body = tPers ? applyPlaceholders(baseBody, c, ref, matrix) : baseBody;
-        if (tPers || repMode === 'random_matrix') {
-          body = `<p>${matrix.greeting} ${c.name},</p><div>${body}</div><p>${matrix.closing}<br><span style="color:#64748b;font-size:12px;">Ref: ${ref} • ${matrix.matrixCode}</span></p>`;
+        let body = tPers ? applyPlaceholders(baseBody, c, ref) : baseBody;
+        if (tPers) {
+          const openWord = openings[Math.floor(Math.random() * openings.length)];
+          const closeWord = closings[Math.floor(Math.random() * closings.length)];
+          body = `<p>${openWord} ${c.name},</p><div>${body}</div><p>${closeWord}<br><span style="color:#64748b;font-size:12px;">Reference: ${ref}</span></p>`;
         }
 
         if (manualCtx) {
-          const resolvedCtx = escapeHtml(applyPlaceholders(manualCtx, c, ref, matrix)).replace(/\r?\n/g, '<br>');
+          const resolvedCtx = escapeHtml(applyPlaceholders(manualCtx, c, ref)).replace(/\r?\n/g, '<br>');
           body += `<hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0;"><p style="color:#475569;font-size:12px;line-height:1.5;">${resolvedCtx}</p>`;
         }
 
@@ -666,13 +556,7 @@
           html: body
         };
 
-        if (tHdr) {
-          payload.headers = {
-            'X-Contract-Ref': ref,
-            'X-Matrix-Code': matrix.matrixCode
-          };
-        }
-
+        if (tHdr) payload.headers = { 'X-Contract-Ref': ref };
         if (file) {
           payload.attachments = [await makeAttachment(file, customName, tFile, tPad, ref)];
         }
@@ -688,7 +572,7 @@
           });
           const data = await res.json();
           if (res.ok) {
-            logMsg(`SENT -> ${c.email} | ${matrix.matrixCode} | Ref: ${ref}`, 'ok');
+            logMsg(`SENT -> ${c.email} | From: ${formattedFrom} | Ref: ${ref}`, 'ok');
           } else {
             logMsg(`FAIL -> ${c.email}: ${data.message || JSON.stringify(data)}`, 'err');
           }
@@ -701,7 +585,7 @@
 
       pill.textContent = 'Completed';
       btn.disabled = false;
-      logMsg('Batch run complete.', 'info');
+      logMsg('All contracts processed.', 'info');
     }
   </script>
 </body>
