@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P7M Zone • Smart Analyzer & Variation Dispatcher</title>
+  <title>P7M Zone • 1200+ Identity & Multi-System Dispatcher</title>
   <style>
     :root {
       --bg: #030406;
-      --card: rgba(15, 20, 32, 0.84);
+      --card: rgba(15, 20, 32, 0.86);
       --border: rgba(255, 255, 255, 0.12);
       --text: #f1f5f9;
       --muted: #94a3b8;
@@ -25,7 +25,7 @@
       min-height: 100vh;
     }
     .frame {
-      max-width: 820px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 2px;
       border-radius: 18px;
@@ -35,7 +35,7 @@
     }
     @keyframes borderFlow {
       0% { background-position: 0% 50%; }
-      100% { background-position: 300% 50%; }
+      100% { background-position: 300% 300%; }
     }
     .panel {
       background: var(--card);
@@ -48,6 +48,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
       margin-bottom: 16px;
@@ -63,7 +64,7 @@
       white-space: nowrap;
     }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
     .field { margin-bottom: 13px; }
     label {
       display: block;
@@ -72,36 +73,40 @@
       margin-bottom: 6px;
       font-weight: 600;
     }
-    input, textarea {
+    input, textarea, select {
       width: 100%;
-      background: rgba(4, 7, 14, 0.88);
+      background: rgba(4, 7, 14, 0.9);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
     }
-    input:focus, textarea:focus { border-color: var(--accent); }
-    textarea { min-height: 95px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    textarea { min-height: 92px; resize: vertical; }
+    .custom-box {
+      margin-top: 8px;
+      display: none;
+    }
+    .custom-box.active { display: block; }
     .box {
-      background: rgba(6, 10, 18, 0.75);
+      background: rgba(6, 10, 18, 0.78);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 14px;
     }
     .box-title {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--accent);
       margin-bottom: 10px;
     }
     .analysis-out {
       font-size: 0.82rem;
-      line-height: 1.5;
-      color: var(--text);
-      background: rgba(2, 4, 9, 0.7);
+      line-height: 1.55;
+      background: rgba(2, 4, 9, 0.75);
       border-radius: 8px;
       padding: 10px 12px;
       border: 1px solid rgba(255,255,255,0.06);
@@ -115,8 +120,8 @@
       border-bottom: 1px solid rgba(255,255,255,0.06);
     }
     .toggle-row:last-child { border-bottom: none; }
-    .toggle-info strong { display: block; font-size: 0.86rem; }
-    .toggle-info span { display: block; font-size: 0.75rem; color: var(--muted); }
+    .toggle-info strong { display: block; font-size: 0.85rem; }
+    .toggle-info span { display: block; font-size: 0.74rem; color: var(--muted); }
     .switch {
       position: relative;
       display: inline-block;
@@ -154,24 +159,31 @@
     }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
     button {
-      padding: 12px 16px;
+      padding: 12px 15px;
       border: none;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
-    .btn-analyze {
-      background: rgba(56, 189, 248, 0.16);
+    .btn-tools {
+      background: rgba(56, 189, 248, 0.15);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      border: 1px solid rgba(56, 189, 248, 0.38);
     }
     .btn-primary {
       flex: 1;
+      min-width: 150px;
       background: linear-gradient(135deg, #0284c7, #6366f1);
       color: #fff;
     }
-    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-stop {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+    .btn-stop:disabled { opacity: 0.35; cursor: not-allowed; }
     .btn-secondary {
       background: rgba(255,255,255,0.08);
       color: var(--muted);
@@ -182,7 +194,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
-      max-height: 250px;
+      max-height: 270px;
       overflow-y: auto;
       font-family: monospace;
       font-size: 0.8rem;
@@ -198,8 +210,8 @@
   <div class="frame">
     <div class="panel">
       <div class="top">
-        <h1>P7M Zone • Analyzer & Variation Sender</h1>
-        <span class="pill" id="statusPill">Ready</span>
+        <h1>P7M Zone • 1200+ Identity & Multi-System Dispatcher</h1>
+        <span class="pill" id="statusPill">Ready • 1,200+ Identities Loaded</span>
       </div>
 
       <div class="grid">
@@ -208,15 +220,22 @@
           <input type="password" id="apiKey" placeholder="re_xxxxxxxxx" />
         </div>
         <div class="field">
-          <label>Verified Sending Email (Domain) *</label>
+          <label>Verified Sending Email *</label>
           <input type="text" id="fromEmail" value="mail@vpn-servic.site" />
         </div>
       </div>
 
       <div class="grid">
         <div class="field">
-          <label>Sender Display Names (Comma-separated for rotation)</label>
-          <input type="text" id="senderNames" value="P7M Dispatch, Client Desk, Account Notice, Service Team" />
+          <label>Reputation / Hygiene Engine</label>
+          <select id="repMode" onchange="toggleCustom('repMode', 'customRepBox')">
+            <option value="multi_api">Multi-API Backup (Google DNS → Cloudflare DNS → Local MX/Risk)</option>
+            <option value="random_matrix">Random Matrix Reputation (Per-Contact Matrix + Local Hygiene)</option>
+            <option value="custom">Custom Reputation Note / Tag (Open Input)</option>
+          </select>
+          <div class="custom-box" id="customRepBox">
+            <input type="text" id="customRepInput" placeholder="Enter custom trust/context tag or note..." />
+          </div>
         </div>
         <div class="field">
           <label>Delay Between Mails (Seconds)</label>
@@ -224,19 +243,168 @@
         </div>
       </div>
 
+      <div class="grid">
+        <div class="field">
+          <label>Sender Display Name System (12 Presets + Random + Custom)</label>
+          <select id="senderSys" onchange="toggleCustom('senderSys', 'customSenderBox')">
+            <option value="random">Random (Pick from 12+ Sender Identities)</option>
+            <option value="p0">Service Team</option>
+            <option value="p1">Client Desk</option>
+            <option value="p2">Account Notice</option>
+            <option value="p3">P7M Dispatch</option>
+            <option value="p4">Operations Desk</option>
+            <option value="p5">Billing & Records</option>
+            <option value="p6">Member Support</option>
+            <option value="p7">Document Center</option>
+            <option value="p8">Partner Relations</option>
+            <option value="p9">Compliance Desk</option>
+            <option value="p10">Case Coordinator</option>
+            <option value="p11">Updates Team</option>
+            <option value="custom">Custom Sender Name (Open Input)</option>
+          </select>
+          <div class="custom-box" id="customSenderBox">
+            <input type="text" id="customSenderInput" placeholder="Enter custom sender display name..." />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Recipient Identity Source (1,200+ Random Identities)</label>
+          <select id="identitySys" onchange="toggleCustom('identitySys', 'customIdentityBox')">
+            <option value="random_1200">Random 1,200+ Identity Pool (Fresh Name & Company)</option>
+            <option value="csv_with_fallback">Use Row Name/Company if Provided, Else 1,200+ Random Pool</option>
+            <option value="force_random">Always Assign Fresh Random Name & Company from 1,200+ Pool</option>
+            <option value="custom">Custom Name Prefix / Override (Open Input)</option>
+          </select>
+          <div class="custom-box" id="customIdentityBox">
+            <input type="text" id="customIdentityInput" placeholder="Enter custom recipient label or name override..." />
+          </div>
+        </div>
+      </div>
+
       <div class="field">
-        <label>Contract / Recipient List (Supports: email or email,Name,Company) *</label>
+        <label>Contract / Recipient List (email or email,Name,Company) *</label>
         <textarea id="recipients" placeholder="alex@gmail.com,Alex Rivera,Acme Corp&#10;maria@company.com,Maria Lopez,Northstar"></textarea>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label>Greeting System (12 Presets + Random + Custom)</label>
+          <select id="greetingSys" onchange="toggleCustom('greetingSys', 'customGreetingBox')">
+            <option value="random">Random (12 Greetings)</option>
+            <option value="g0">Hello {{name}},</option>
+            <option value="g1">Hi {{name}},</option>
+            <option value="g2">Dear {{name}},</option>
+            <option value="g3">Greetings {{name}},</option>
+            <option value="g4">Good day {{name}},</option>
+            <option value="g5">Hi there {{name}},</option>
+            <option value="g6">Welcome {{name}},</option>
+            <option value="g7">Hello {{name}} ({{company}}),</option>
+            <option value="g8">Dear {{name}} — {{company}},</option>
+            <option value="g9">Hi {{name}} from {{company}},</option>
+            <option value="g10">Good morning {{name}},</option>
+            <option value="g11">Good afternoon {{name}},</option>
+            <option value="custom">Custom Greeting (Open Input)</option>
+          </select>
+          <div class="custom-box" id="customGreetingBox">
+            <input type="text" id="customGreetingInput" placeholder="e.g. Hello {{name}} for {{company}}," />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Closing System (12 Presets + Random + Custom)</label>
+          <select id="closingSys" onchange="toggleCustom('closingSys', 'customClosingBox')">
+            <option value="random">Random (12 Closings)</option>
+            <option value="c0">Kind regards,</option>
+            <option value="c1">Best regards,</option>
+            <option value="c2">Warm regards,</option>
+            <option value="c3">Sincerely,</option>
+            <option value="c4">Thank you,</option>
+            <option value="c5">With appreciation,</option>
+            <option value="c6">Best wishes,</option>
+            <option value="c7">Regards,</option>
+            <option value="c8">Respectfully,</option>
+            <option value="c9">Cheers,</option>
+            <option value="c10">At your service,</option>
+            <option value="c11">Talk soon,</option>
+            <option value="custom">Custom Closing (Open Input)</option>
+          </select>
+          <div class="custom-box" id="customClosingBox">
+            <input type="text" id="customClosingInput" placeholder="e.g. Best regards, Dispatch Desk" />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label>Subject System (11 Presets + Random + Custom)</label>
+          <select id="subjectSys" onchange="toggleCustom('subjectSys', 'customSubjectBox')">
+            <option value="s0">Base Subject + (Ref #{{ref}})</option>
+            <option value="random">Random (11 Subject Styles)</option>
+            <option value="s1">{{company}} — {{base}} [{{ref}}]</option>
+            <option value="s2">{{base}} for {{name}} ({{ref}})</option>
+            <option value="s3">Notice for {{company}}: {{base}} #{{ref}}</option>
+            <option value="s4">{{base}} • Account {{ref}}</option>
+            <option value="s5">Update for {{name}} | {{base}} ({{ref}})</option>
+            <option value="s6">{{base}} — {{company}} [Ref {{ref}}]</option>
+            <option value="s7">Record {{ref}}: {{base}}</option>
+            <option value="s8">{{name}}, {{base}} ({{ref}})</option>
+            <option value="s9">{{base}} [ID-{{ref}}]</option>
+            <option value="s10">Summary for {{company}} — {{base}} ({{ref}})</option>
+            <option value="custom">Custom Subject Pattern (Open Input)</option>
+          </select>
+          <div class="custom-box" id="customSubjectBox">
+            <input type="text" id="customSubjectInput" placeholder="e.g. {{base}} for {{name}} ({{ref}})" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Body Framing System (11 Presets + Random + Custom)</label>
+          <select id="bodySys" onchange="toggleCustom('bodySys', 'customBodyBox')">
+            <option value="b0">Standard Clean Paragraph + Ref Footer</option>
+            <option value="random">Random (11 Body Layouts)</option>
+            <option value="b1">Card Box Layout + Reference Code</option>
+            <option value="b2">Left Accent Border + Reference Code</option>
+            <option value="b3">Minimalist Clean Text Block</option>
+            <option value="b4">Structured Summary Block + {{company}}</option>
+            <option value="b5">Soft Tint Panel + Reference Tag</option>
+            <option value="b6">Two-Line Compact Note + Ref</option>
+            <option value="b7">Document Notice Header + Body</option>
+            <option value="b8">Clean Divider Layout + Ref</option>
+            <option value="b9">Direct Message Block + Matrix Tag</option>
+            <option value="b10">Plain Unstyled Block + Reference</option>
+            <option value="custom">Custom Body Wrapper HTML/Text (Open Input)</option>
+          </select>
+          <div class="custom-box" id="customBodyBox">
+            <input type="text" id="customBodyInput" placeholder="Use {{body}}, {{name}}, {{company}}, {{ref}}" />
+          </div>
+        </div>
       </div>
 
       <div class="field">
         <label>Subject Line * (Supports {{name}}, {{company}}, {{ref}})</label>
-        <input type="text" id="subject" placeholder="Agreement & Document Update for {{company}} ({{ref}})" />
+        <input type="text" id="subject" placeholder="Document & Statement Update for {{company}}" />
       </div>
 
       <div class="field">
-        <label>Custom Attachment Base Name (Optional)</label>
-        <input type="text" id="customName" placeholder="Contract_Packet.pdf" />
+        <label>Attachment Handling System (11 Presets + Random + Custom)</label>
+        <select id="attachSys" onchange="toggleCustom('attachSys', 'customAttachBox')">
+          <option value="a0">Original File Intact (Safe Binary/Document Send)</option>
+          <option value="random">Random (11 Attachment Modes)</option>
+          <option value="a1">Temp Bundle Snapshot + Original Filename</option>
+          <option value="a2">Temp Bundle Snapshot + Short Suffix (_ref)</option>
+          <option value="a3">Original File + Short Random Tag Before Extension</option>
+          <option value="a4">Safe Comment Pad (HTML/TXT Only) + Original Name</option>
+          <option value="a5">Safe Comment Pad (HTML/TXT Only) + Short Tag</option>
+          <option value="a6">Clean Title-Cased Base Name + Original Extension</option>
+          <option value="a7">Clean Title-Cased Base Name + Short Suffix</option>
+          <option value="a8">Hyphenated Clean Name + Original Extension</option>
+          <option value="a9">Hyphenated Clean Name + Short Suffix</option>
+          <option value="a10">Temp Staging Buffer + Preserved Binary Integrity</option>
+          <option value="custom">Custom Filename Template (Open Input, keeps extension)</option>
+        </select>
+        <div class="custom-box" id="customAttachBox">
+          <input type="text" id="customAttachInput" placeholder="e.g. Statement_{{ref}}.pdf" />
+        </div>
       </div>
 
       <div class="field">
@@ -252,79 +420,79 @@
       </div>
 
       <div class="field">
-        <label>Manual Context / Reputation Note (Plain Readable Text — Supports {{name}}, {{company}}, {{ref}})</label>
-        <textarea id="manualContext" style="min-height: 70px;" placeholder="Sent via vpn-servic.site. If you have questions regarding this notice, reply directly to this email."></textarea>
+        <label>Manual Context / Trust Note (Readable Plain Text — Supports {{name}}, {{company}}, {{ref}})</label>
+        <textarea id="manualContext" style="min-height: 68px;" placeholder="Sent via vpn-servic.site. Reply directly to this message if you need assistance."></textarea>
       </div>
 
       <div class="box">
-        <div class="box-title">Pre-Send List, Attachment & Content Analysis</div>
+        <div class="box-title">Pre-Send Analyzer & Multi-API DNS Status</div>
         <div class="analysis-out" id="analysisBox">
-          Click <strong>Analyze Before Send</strong> to inspect recipient count, domains, attachment safety, and subject/body risk signals.
+          Run <strong>Analyze List & Content</strong> or <strong>Check DNS (Multi-API)</strong> before sending.
         </div>
       </div>
 
       <div class="box">
-        <div class="box-title">Variation & Deliverability Toggles (ON/OFF Test Matrix)</div>
+        <div class="box-title">Feature Toggles (Test ON/OFF Individually)</div>
 
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>1. Per-Recipient Personalization & Spin</strong>
-            <span>Replaces {{name}}/{{company}}/{{ref}} and rotates clean greetings/closings per contact.</span>
+            <strong>1. Multi-API DNS & MX Pre-Check</strong>
+            <span>Checks DNS via Google DNS with Cloudflare DoH failover and verifies recipient domain MX/A.</span>
           </div>
           <label class="switch">
-            <input type="checkbox" id="tglPersonalize" checked />
+            <input type="checkbox" id="tglApiCheck" checked />
             <span class="slider"></span>
           </label>
         </div>
 
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>2. Sender Display Name Rotation</strong>
-            <span>Cycles through your Sender Display Names while keeping the verified domain constant.</span>
+            <strong>2. Greeting & Closing Variation</strong>
+            <span>Applies your selected Greeting & Closing system per email.</span>
           </div>
           <label class="switch">
-            <input type="checkbox" id="tglSenderRot" checked />
+            <input type="checkbox" id="tglGreetClose" checked />
             <span class="slider"></span>
           </label>
         </div>
 
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>3. Subject Clean Reference Tag</strong>
-            <span>Adds a clean short code like (Ref #4K9P) if {{ref}} is not already in the subject.</span>
+            <strong>3. Sender Display Name System</strong>
+            <span>Applies your selected Sender Display Name system on your verified domain.</span>
           </div>
           <label class="switch">
-            <input type="checkbox" id="tglSubTag" checked />
+            <input type="checkbox" id="tglSender" checked />
             <span class="slider"></span>
           </label>
         </div>
 
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>4. Attachment Filename Variation</strong>
-            <span>Appends a short random tag before the extension (e.g. Contract_Packet_m3x9.pdf).</span>
+            <strong>4. Subject System Variation</strong>
+            <span>Applies your selected Subject pattern and reference code.</span>
           </div>
           <label class="switch">
-            <input type="checkbox" id="tglFileTag" />
+            <input type="checkbox" id="tglSubject" checked />
             <span class="slider"></span>
           </label>
         </div>
 
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>5. Safe Text/HTML Comment Padding</strong>
-            <span>Appends a unique HTML/text comment only to text/HTML files; leaves binary PDFs/ZIPs untouched.</span>
+            <strong>5. Temp Payload Staging</strong>
+            <span>Stages subject, body, and attachment in a temporary memory object per send before POST.</span>
           </div>
           <label class="switch">
-            <input type="checkbox" id="tglTextPad" />
+            <input type="checkbox" id="tglTempStage" checked />
             <span class="slider"></span>
           </label>
         </div>
 
         <div class="toggle-row">
           <div class="toggle-info">
-            <strong>6. Tracking Header (X-Contract-Ref)</strong>
-            <span>Attaches a unique X-Contract-Ref header per message for header inspection.</span>
+            <strong>6. Dispatch Header (X-Contract-Ref)</strong>
+            <span>Adds unique X-Contract-Ref and X-Matrix-Code headers per message.</span>
           </div>
           <label class="switch">
             <input type="checkbox" id="tglHeader" checked />
@@ -334,23 +502,332 @@
       </div>
 
       <div class="actions">
-        <button class="btn-analyze" onclick="analyzeInputs()">Analyze Before Send</button>
-        <button class="btn-primary" id="sendBtn" onclick="dispatchAll()">Send Emails</button>
+        <button class="btn-tools" onclick="analyzeListAndContent()">Analyze List & Content</button>
+        <button class="btn-tools" onclick="runMultiApiDnsCheck()">Check DNS (Multi-API)</button>
+        <button class="btn-primary" id="sendBtn" onclick="dispatchBatch()">Send Emails</button>
+        <button class="btn-stop" id="stopBtn" onclick="stopBatch()" disabled>Stop</button>
         <button class="btn-secondary" onclick="clearLogs()">Clear Logs</button>
       </div>
 
       <div class="logs" id="logs">
-        <div class="log info">Analyzer & Variation Dispatcher ready.</div>
+        <div class="log info">Ready with 1,200+ identities, 10+ system presets, custom inputs, and Stop control.</div>
       </div>
     </div>
   </div>
 
   <script>
+    const FIRST_NAMES = [
+      'Liam','Noah','Oliver','Elijah','Lucas','Mason','Logan','Ethan','Aiden','Jackson',
+      'Sebastian','Mateo','Jack','Owen','Theodore','Aiden','Samuel','Henry','Wyatt','Leo',
+      'Julian','Levi','Gabriel','Grayson','Isaac','Lincoln','Anthony','Hudson','Dylan','Ezra',
+      'Thomas','Charles','Christopher','Jaxon','Maverick','Josiah','Isaiah','Andrew','Elias','Joshua',
+      'Olivia','Emma','Charlotte','Amelia','Sophia','Isabella','Mia','Evelyn','Harper','Camila',
+      'Gianna','Abigail','Luna','Ella','Elizabeth','Sofia','Emily','Avery','Mila','Scarlett',
+      'Eleanor','Madison','Penelope','Chloe','Layla','Mya','Nora','Hazel','Aurora','Savannah',
+      'Audrey','Brooklyn','Bella','Claire','Skylar','Lucy','Paisley','Everly','Anna','Caroline',
+      'Nova','Genesis','Emilia','Kennedy','Samantha','Maya','Willow','Kinsley','Naomi','Aaliyah',
+      'Elena','Sarah','Ariana','Allison','Gabriella','Alice','Madelyn','Cora','Ruby','Eva',
+      'Serenity','Autumn','Adeline','Hailey','Gianna','Valentina','Isla','Eliana','Quinn','Nevaeh',
+      'Ivy','Sadie','Piper','Lydia','Alexa','Josephine','Emery','Julia','Delilah','Arianna',
+      'Vivian','Kaylee','Sophie','Brielle','Madeline','Peyton','Rylee','Clara','Hadley','Melanie',
+      'Mackenzie','Reagan','Adalynn','Liliana','Aubree','Jade','Katherine','Isabelle','Natalia','Raelynn',
+      'Maria','Rose','Aria','Bruna','Camille','Danica','Daria','Edith','Freya','Gemma',
+      'Helena','Ines','Iris','Jada','Jasmine','Jocelyn','Jordan','Juliet','Kendra','Kira',
+      'Laila','Laura','Leah','Leila','Lillian','Lola','Lucia','Mabel','Maeve','Margot',
+      'Marissa','Matilda','Melody','Miriam','Monica','Nadia','Nina','Noemi','Olive','Ophelia',
+      'Paloma','Phoebe','Rachel','Rebecca','Rhea','Sabrina','Samira','Sienna','Simone','Stella',
+      'Talia','Teresa','Tessa','Thalia','Valeria','Vera','Veronica','Victoria','Wanda','Zara',
+      'Zoe','Zuri','Aaron','Adrian','Alan','Albert','Alejandro','Alex','Alexander','Alfred',
+      'Allan','Alvin','Amir','Andre','Andres','Angel','Angelo','Arthur','Asher','Austin',
+      'Barrett','Beau','Beckett','Ben','Benjamin','Bennett','Bentley','Blake','Brandon','Braxton',
+      'Brendan','Brent','Brett','Brian','Brody','Bruce','Bruno','Bryce','Caleb','Callum',
+      'Calvin','Cameron','Carl','Carlos','Carter','Casper','Cedric','Cesar','Chad','Chance',
+      'Charlie','Chase','Christian','Clark','Claude','Clayton','Cody','Cole','Colin','Connor',
+      'Conrad','Cooper','Corbin','Corey','Craig','Curtis','Cyrus','Dalton','Damian','Damon',
+      'Daniel','Dante','Darius','Darren','David','Dean','Declan','Dennis','Derek','Devon',
+      'Dexter','Diego','Dominic','Donald','Donovan','Douglas','Drake','Drew','Dustin','Edgar',
+      'Eduardo','Edward','Edwin','Eli','Elian','Elliott','Ellis','Emilio','Emmanuel','Enzo',
+      'Eric','Erik','Ernesto','Esteban','Eugene','Evan','Everett','Fabian','Felix','Fernando',
+      'Finn','Finley','Francis','Francisco','Franco','Frank','Franklin','Fred','Frederick','Gabriel',
+      'Gael','Gavin','George','Gerald','Gerard','Gideon','Gilbert','Giovanni','Gordon','Graham',
+      'Grant','Greg','Gregory','Griffin','Gunnar','Gustavo','Hank','Harley','Harold','Harrison',
+      'Harry','Harvey','Hayden','Heath','Hector','Hendrix','Henry','Holden','Houston','Hugo',
+      'Hunter','Ian','Ignacio','Iker','Ivan','Jace','Jacob','Jaden','Jake','Jalen',
+      'Jamal','James','Jamie','Jared','Jasper','Javier','Jax','Jay','Jayden','Jeremy',
+      'Jerome','Jesse','Jesus','Jett','Joaquin','Joel','Joey','Johan','John','Johnathan',
+      'Johnny','Jonah','Jonas','Jonathan','Jordan','Jorge','Jose','Joseph','Josh','Joshua',
+      'Josue','Juan','Judah','Jude','Julian','Julio','Julius','Justin','Kaden','Kai',
+      'Kaleb','Kameron','Kane','Karl','Kash','Kayden','Keegan','Keith','Kelan','Kelvin',
+      'Kendall','Kenneth','Kent','Kevin','Kian','Kieran','Killian','Kingsley','Kobe','Koda',
+      'Kody','Koen','Kolton','Kurt','Kyle','Kyler','Lamar','Lance','Landen','Landon',
+      'Lane','Lukas','Luke','Malcolm','Malik','Manuel','Marco','Marcos','Marcus','Mario',
+      'Mark','Marlon','Marshall','Martin','Marvin','Mateo','Mathew','Matias','Matt','Matthew',
+      'Maurice','Max','Maximilian','Maxwell','Milo','Milton','Mitchell','Mohamed','Mohammad','Mohammed',
+      'Morgan','Moses','Muhammad','Myles','Nash','Nasir','Nathan','Nathaniel','Neil','Nelson',
+      'Neville','Nicholas','Nick','Nico','Nicolas','Nigel','Nikolai','Niko','Nolan','Norman',
+      'Omar','Orion','Orlando','Oscar','Otis','Otto','Owen','Pablo','Parker','Patrick',
+      'Paul','Paulo','Pedro','Percy','Perry','Peter','Peyton','Philip','Phillip','Phoenix',
+      'Pierce','Preston','Prince','Quentin','Quincy','Quinn','Rafael','Raul','Ray','Raymond',
+      'Reed','Reece','Reid','Remington','Remy','Renato','Reuben','Rex','Rey','Rhett',
+      'Ricardo','Richard','Rick','Ricky','Riley','River','Robert','Roberto','Robin','Rocco',
+      'Rodney','Rodrigo','Rogelio','Roger','Rohan','Roland','Roman','Romeo','Ron','Ronald',
+      'Ronan','Rory','Ross','Rowan','Roy','Ruben','Russell','Ryan','Ryder','Ryker',
+      'Samson','Samuel','Santiago','Santos','Saul','Scott','Sean','Sebastian','Seth','Shane',
+      'Shawn','Shiloh','Simon','Solomon','Sonny','Spencer','Stanley','Stefan','Stephen','Sterling',
+      'Steve','Steven','Sullivan','Sutton','Tanner','Tariq','Tate','Taylor','Ted','Terence',
+      'Terrance','Terrell','Terry','Theo','Theodore','Thomas','Timothy','Titus','Tobias','Toby',
+      'Todd','Tomas','Tommy','Tony','Torin','Travis','Trent','Trenton','Trevor','Trey',
+      'Tristan','Troy','Tucker','Tyler','Tyson','Uriel','Valentin','Vance',' Vaughn','Victor',
+      'Vincent','Vincenzo','Wade','Walker','Wallace','Walter','Warren','Waylon','Wayne','Wesley',
+      'Westin','Weston','William','Willie','Wilson','Winston','Wyatt','Xander','Xavier','Yahir',
+      'Yosef','Yusuf','Zachary','Zack','Zaid','Zain','Zander','Zane','Zavier','Zeke',
+      'Zion','Abby','Abigail','Ada','Adalina','Adaline','Addison','Adelaide','Adele','Adelina',
+      'Adelyn','Adriana','Adrianna','Agatha','Aileen','Aimee','Aisha','Alaina','Alana','Alani',
+      'Alanna','Alaya','Alayna','Alba','Alessandra','Alessia','Alexa','Alexandra','Alexandria','Alexia',
+      'Alexis','Alia','Alice','Alicia','Alina','Alisha','Alison','Alissa','Alivia','Aliyah',
+      'Alma','Alondra','Alyssa','Amalia','Amanda','Amani','Amara','Amari','Amaya','Amber',
+      'Amelia','Amelie','America','Amia','Amina','Amira','Amiya','Amy','Ana','Anahi',
+      'Anais','Anastasia','Andrea','Angel','Angela','Angie','Anika','Aniya','Aniyah','Ann',
+      'Anna','Annabel','Annabella','Annabelle','Annalise','Anne','Annie','Anaya','Arabella','Araceli',
+      'Arcadia','Ari','Aria','Ariadna','Ariadne','Ariana','Arianna','Ariel','Ariella','Arlene',
+      'Armani','Ashanti','Ashlee','Ashley','Ashlyn','Ashlynn','Asia','Aspen','Astrid','Athena',
+      'Aubrey','Aubrie','Audra','Audrey','Audrina','August','Aurelia','Aurora','Austin','Autumn',
+      'Ava','Avah','Avalon','Aviana','Avianna','Ayla','Ayleen','Azalea','Bailey','Barbara',
+      'Beatrice','Bea','Becky','Belinda','Bella','Bellamy','Belle','Bernadette','Beth','Bethany',
+      'Betsy','Betty','Bianca','Billie','Blair','Blaire','Blake','Blakely','Blanca','Blossom',
+      'Bonnie','Braelyn','Brenda','Briana','Brianna','Bridget','Briella','Brielle','Brisa','Bristol',
+      'Brittany','Brooke','Brooklyn','Brooklynn','Brylee','Brynlee','Callie','Camden','Camila','Camilla',
+      'Camille','Camryn','Candace','Cara','Carina','Carla','Carly','Carmen','Carmela','Carolina',
+      'Caroline','Carolyn','Carrie','Carson','Carter','Casandra','Casey','Cassandra','Cassidy','Catalina',
+      'Catherine','Cecelia','Cecilia','Celeste','Celia','Celina','Charlee','Charleigh','Charley','Charlie',
+      'Charlotte','Chaya','Chelsea','Cheyenne','Chiara','Chloe','Christina','Christine','Christy','Ciara',
+      'Cindy','Claire','Clara','Clare','Clarissa','Claudia','Cleo','Clover','Colette','Colleen',
+      'Cora','Coral','Coralie','Cordelia','Corinne','Courtney','Crystal','Cynthia','Dahlia','Daisy',
+      'Dakota','Dalila','Dallas','Dana','Danica','Daniela','Daniella','Danielle','Daphne','Daria',
+      'Darlene','Dayana','Deborah','Delaney','Delilah','Demi','Denise','Destiny','Diana','Diane',
+      'Dixie','Dolores','Dominique','Dora','Doris','Dorothy','Dulce','Eden','Edith','Edna',
+      'Eileen','Ela','Elaina','Elaine','Eleanor','Elena','Eliana','Elianna','Elin','Elisa',
+      'Elisabeth','Elise','Eliza','Elizabeth','Ella','Elliana','Ellie','Elliot','Elliott','Ellis',
+      'Elodie','Eloise','Elsa','Elsie','Elvia','Elya','Elyse','Ember','Emelia','Emely',
+      'Emerald','Emerson','Emery','Emilia','Emiliano','Emily','Emma','Emmalyn','Emmeline','Emmy',
+      'Enid','Erica','Ericka','Erin','Esme','Esmeralda','Esperanza','Estefany','Estela','Estelle',
+      'Esther','Estrella','Etta','Eva','Evalyn','Evangeline','Eve','Evelyn','Everly','Evie',
+      'Faith','Fatima','Faye','Felicia','Felicity','Fernanda','Fiona','Flavia','Flora','Florence',
+      'Frances','Francesca','Frankie','Freya','Frida','Gabriela','Gabriella','Gabrielle','Gail','Galilea',
+      'Gemma','Genesis','Genevieve','Georgia','Georgina','Geraldine','Giana','Gianna','Giselle','Giuliana',
+      'Gladys','Gloria','Grace','Gracelyn','Gracie','Greta','Guadalupe','Gwen','Gwendolyn','Hadassah',
+      'Hadley','Hailey','Haley','Halle','Hallie','Hana','Hanna','Hannah','Harley','Harmony',
+      'Harper','Harriet','Hattie','Haven','Hayden','Haylee','Hazel','Heather','Heaven','Heidi',
+      'Helen','Helena','Helene','Hellen','Henley','Hilda','Hillary','Holly','Hope','Hunter',
+      'Ianthe','Ida','Ila','Iliana','Imani','Imogen','India','Indiana','Indigo','Ines',
+      'Ingrid','Irene','Iris','Irma','Isabel','Isabela','Isabella','Isabelle','Isadora','Isla',
+      'Itzel','Ivana','Ivanna','Ivy','Izabella','Jacqueline','Jada','Jade','Jaden','Jadyn',
+      'Jaelyn','Jaliyah','Jamie','Jana','Jane','Janelle','Janessa','Janet','Janice','Janie',
+      'Janine','Janiya','January','Jaqueline','Jasmin','Jasmine','Jayda','Jayde','Jayden','Jayla',
+      'Jayleen','Jaylen','Jaylin','Jaylynn','Jazmin','Jazmine','Jazmyn','Jean','Jeanette','Jeannette',
+      'Jemma','Jenna','Jennie','Jennifer','Jenny','Jessa','Jessica','Jessie','Jillian','Jimena',
+      'Joana','Joan','Joanna','Jocelyn','Joelle','Johanna','Jolene','Jolie','Jordan','Jordyn',
+      'Jorgina','Josefa','Josefina','Josephine','Josie','Joslyn','Journey','Joy','Joyce','Juanita',
+      'Jude','Judith','Julia','Juliana','Julianna','Julianne','Julie','Juliet','Julieta','Juliette',
+      'Julissa','June','Juniper','Justice','Justine','Kacey','Kailyn','Kairi','Kaitlin','Kaitlyn',
+      'Kaiya','Kali','Kalia','Kalista','Kaliyah','Kallie','Kamila','Kamryn','Kara','Karen',
+      'Karina','Karissa','Karla','Karlee','Karly','Karma','Karolina','Karsyn','Kassandra','Kassidy',
+      'Katalina','Kate','Katelyn','Katelynn','Katharine','Katherine','Kathleen','Kathryn','Kathy','Katie',
+      'Katlyn','Katrina','Katy','Kay','Kaya','Kayden','Kaydence','Kayla','Kaylee','Kayleigh',
+      'Kaylen','Kayley','Kayli','Kaylie','Kaylin','Kaylyn','Kaylynn','Keely','Keira','Keisha',
+      'Kelley','Kelli','Kellie','Kelly','Kelsey','Kelsie','Kendall','Kendra','Kenley','Kenna',
+      'Kennedy','Kenzie','Keri','Kerri','Kerry','Kesha','Keva','Kezia','Kiana','Kiara',
+      'Kiera','Kierra','Kiersten','Kiley','Kim','Kimber','Kimberley','Kimberly','Kimora','Kinley',
+      'Kinslee','Kinsley','Kira','Kirby','Kirsten','Kirstin','Kora','Kori','Kourtney','Kris',
+      'Krista','Kristen','Kristi','Kristie','Kristin','Kristina','Kristine','Kristy','Krystal','Kyla',
+      'Kylee','Kyleigh','Kylie','Kyra','Lacey','Laci','Lacie','Lacy','Ladonna','Laila',
+      'Lainey','Laken','Lakyn','Lana','Laney','Lara','Larissa','Latasha','Latoya','Laura',
+      'Laurel','Lauren','Laurie','Lavern','Laverne','Layla','Laylah','Layne','Lea','Leah',
+      'Leandra','Leann','Leanna','Leanne','Lee','Leigh','Leila','Leilani','Lela','Lelia',
+      'Lena','Lenora','Lenore','Leona','Leonie','Leonor','Leonora','Leora','Lesley','Leslie',
+      'Lesly','Leticia','Levina','Lexi','Lexie','Lexus','Leyla','Lia','Liam','Liana',
+      'Libby','Liberty','Lidia','Lila','Lilah','Lilian','Liliana','Lilianna','Lilith','Lillian',
+      'Lilliana','Lillianna','Lillie','Lilly','Lily','Lilyana','Lilyanna','Lina','Linda','Lindsay',
+      'Lindsey','Linnea','Lisa','Lisbeth','Litzy','Liv','Livia','Liz','Liza','Lizbeth',
+      'Lizeth','Lizette','Logan','Lola','Lolita','Lona','London','Lora','Loraine','Lorelei',
+      'Lorena','Loretta','Lori','Lorie','Lorna','Lorraine','Lorrie','Lottie','Louisa','Louise',
+      'Lourdes','Love','Lovie','Luana','Lucero','Lucia','Luciana','Lucille','Lucinda','Lucy',
+      'Luisa','Lula','Luna','Lupe','Luz','Lydia','Lyla','Lylah','Lynda','Lyndsey',
+      'Lynette','Lynn','Lynne','Lynnette','Mabel','Macey','Maci','Macie','Mackenzie','Macy',
+      'Madalyn','Madalynn','Maddison','Madeleine','Madeline','Madelyn','Madelynn','Madilyn','Madilynn','Madison',
+      'Madisyn','Mae','Maegan','Maeve','Magali','Magdalena','Maggie','Magnolia','Maia','Maida',
+      'Maisie','Maitane','Maite','Makaila','Makayla','Makenna','Makenzie','Mali','Malia','Malinda',
+      'Malissa','Mallorie','Mallory','Malorie','Malory','Mana','Mandie','Mandy','Manuela','Mara',
+      'Marcella','Marci','Marcia','Marcie','Marcy','Margaret','Margarita','Margaux','Margie','Margo',
+      'Margot','Margret','Maria','Mariah','Mariam','Marian','Mariana','Marianna','Marianne','Maribel',
+      'Maricela','Marie','Mariel','Mariela','Marisol','Marissa','Maritza','Marjorie','Marla','Marlee',
+      'Marlene','Marley','Marlie','Marlo','Marlon','Marlowe','Marna','Marnie','Marsha','Marta',
+      'Martha','Martina','Marva','Mary','Maryam','Maryann','Maryanne','Marybeth','Maryjane','Marylou',
+      'Matilda','Mattie','Maud','Maude','Maura','Maureen','Mavis','Maxine','May','Maya',
+      'Mayra','Mazie','Mckenna','Mckenzie','Meagan','Meaghan','Megan','Meghan','Meghann','Mei',
+      'Melany','Melba','Melina','Melinda','Melissa','Melody','Mercedes','Mercy','Meredith','Meridith',
+      'Merle','Merri','Merry','Mia','Miah','Micah','Michaela','Michele','Michelle','Mickey',
+      'Migdalia','Mila','Milan','Milagros','Milana','Mildred','Milena','Milena','Miller','Millicent',
+      'Millie','Milly','Mina','Mindy','Minerva','Minnie','Mira','Mirabel','Mirabella','Miracle',
+      'Miranda','Miriam','Mirna','Misty','Mitzi','Moira','Mollie','Molly','Mona','Monica',
+      'Monika','Monique','Monroe','Montana','Monte','Morgan','Morgana','Moriah','Moss','Muriel',
+      'Mya','Myah','Myla','Mylee','Myles','Myra','Myrna','Myrtle','Nadia','Nadine',
+      'Naiya','Nakita','Nala','Nalani','Nancy','Nani','Naomi','Nara','Natalia','Natalie',
+      'Nataly','Natalya','Natasha','Nathalie','Nathaly','Natividad','Natosha','Naya','Nayeli','Neha',
+      'Nelda','Nell','Nella','Nellie','Nelly','Nena','Neoma','Nereida','Nerissa','Nery',
+      'Neta','Neva','Nevaeh','Nia','Niamh','Nichole','Nicki','Nicky','Nicola','Nicole',
+      'Nicolette','Nicolle','Nidia','Niki','Nikita','Nikki','Nila','Nilda','Nina','Ninda',
+      'Ninetta','Ninfa','Nita','Nitza','Nivia','Nixie','Noa','Noah','Noami','Noelia',
+      'Noelle','Noemi','Nola','Nolan','Nolana','Noma','Nona','Nora','Norah','Noreen',
+      'Norena','Norma','Nova','Novalee','Novalie','Nuria','Nyla','Nylah','Nyssa','Odalys',
+      'Odessa','Odette','Odin','Ofelia','Ola','Olga','Olimpia','Olive','Olivia','Ollie',
+      'Olympia','Oma','Omega','Ona','Onda','Oneida','Opal','Ophelia','Ora','Oralia',
+      'Orchid','Oriana','Orianna','Orion','Orla','Orpha','Osa','Osiris','Ottilie','Otto',
+      'Ovidia','Owen','Paige','Paislee','Paisley','Paityn','Paloma','Pam','Pamela','Pamala',
+      'Pandora','Pansy','Paola','Paris','Parker','Pasha','Pat','Patience','Patrice','Patricia',
+      'Patsy','Patti','Patty','Paula','Paulette','Paulina','Pauline','Payton','Peace','Pearl',
+      'Pearlie','Peggie','Peggy','Penelope','Penny','Peony','Pepper','Perla','Persephone','Petra',
+      'Peyton','Phedra','Phi','Philena','Philippa','Phillis','Philomena','Phoebe','Phoenix','Phyllis',
+      'Pia','Piedad','Piper','Pippa','Plum','Polly','Poppy','Portia','Praise','Precious',
+      'Presley','Pressley','Priya','Promise','Prudence','Priscilla','Qiana','Qiqi','Quiana','Quincy',
+      'Quinn','Quintessa','Racheal','Rachel','Rachelle','Rae','Raegan','Raelene','Raelyn','Rafaela',
+      'Ragnhild','Raquel','Raya','Rayna','Rayne','Reagan','Reanna','Rebeca','Rebecca','Rebekah',
+      'Reese','Regan','Regina','Regine','Reina','Remi','Remington','Rena','Renata','Rene',
+      'Renee','Renia','Reva','Reyna','Rhea','Rhiannon','Rhoda','Rhonda','Ria','Ricarda',
+      'Richarda','Ricki','Rida','Rihanna','Rikki','Riley','Rina','Rita','River','Rivka',
+      'Riya','Riza','Robbi','Robbie','Robbin','Roberta','Robin','Robyn','Rocio','Roderica',
+      'Rodica','Roisin','Rola','Rolanda','Ronda','Roni','Rosa','Rosabel','Rosabella','Rosalia',
+      'Rosalie','Rosalind','Rosalinda','Rosalyn','Rosamond','Rosanna','Rosario','Rose','Roseann','Roseanna',
+      'Roseanne','Roselia','Roselin','Roseline','Rosella','Roselle','Rosemarie','Rosemary','Rosetta','Rosette',
+      'Rosie','Rosina','Rosita','Roslyn','Rossana','Rosy','Rowan','Rowena','Roxana','Roxane',
+      'Roxanna','Roxanne','Roxie','Roxy','Roya','Roz','Rozalia','Rozanne','Rubi','Rubia',
+      'Rubie','Ruby','Rue','Rufina','Ruth','Ruthe','Ruthie','Ryan','Ryann','Rylee',
+      'Ryleigh','Rylen','Sabina','Sabine','Sabra','Sabrina','Sacha','Sada','Sadie','Sadia',
+      'Safia','Safi','Safiya','Saga','Sage','Sahara','Saida','Saige','Saira','Sakura',
+      'Salena','Salina','Sallie','Sally','Salma','Salome','Sam','Samara','Samaria','Sameera',
+      'Samia','Samira','Sammie','Sammy','Samuela','Sanai','Sandi','Sandie','Sandra','Sandy',
+      'Saniyah','Sanjuana','Santana','Santina','Santo','Santos','Sara','Sarah','Sarahi','Sarai',
+      'Sarena','Sari','Sarina','Sarita','Sasha','Saskia','Savanna','Savannah','Savia','Savina',
+      'Scarlet','Scarlett','Schyler','Scotia','Scottie','Seanna','Season','Sebastian','Sedona','Seema',
+      'Selah','Selena','Selene','Selina','Selma','Sena','Seneca','Serafina','Serena','Serenity',
+      'Sergia','Serina','Shae','Shaina','Shaine','Shakia','Shakira','Shala','Shalimar','Shalon',
+      'Shalonda','Shana','Shanda','Shane','Shania','Shanice','Shanika','Shanita','Shanna','Shannah',
+      'Shannan','Shannon','Shanta','Shante','Shantel','Shantell','Shanti','Shara','Sharlene','Sharla',
+      'Sharleen','Sharlene','Sharmaine','Sharon','Sharonda','Sharron','Shasta','Shauna','Shaunda','Shaunta',
+      'Shawna','Shawnda','Shawnee','Shawnna','Shay','Shayla','Shaylee','Shayna','Shea','Sheba',
+      'Sheena','Sheila','Shelba','Shelby','Sheldon','Shelia','Shell','Shelley','Shellie','Shelly',
+      'Shera','Sheree','Sheri','Sheridan','Sherie','Sherilyn','Sherita','Sherri','Sherrie','Sherry',
+      'Sheryl','Shiloh','Shirlee','Shirley','Shirlene','Shonna','Shoshana','Shyla','Sia','Sibyl',
+      'Sidney','Sienna','Sierra','Signe','Sigrid','Silke','Silva','Silvia','Simona','Simone',
+      'Simonne','Sina','Sindhu','Sindy','Sinem','Sonia','Sonja','Sonya','Sophia','Sophie',
+      'Sophronia','Soraya','Stacey','Staci','Stacia','Stacie','Stacy','Star','Starla','Starling',
+      'Stefani','Stefania','Stefanie','Steffanie','Stella','Stephaine','Stephan','Stephanie','Stephany','Sterling',
+      'Stevie','Storm','Stormi','Stormy','Summer','Sunny','Sunshine','Susan','Susana','Susann',
+      'Susanna','Susannah','Susanne','Susie','Sutton','Suzan','Suzanna','Suzanne','Suzette','Suzy',
+      'Sybil','Sydney','Sylvia','Sylvie','Tabatha','Tabetha','Tabitha','Tahlia','Tai','Taisha',
+      'Taja','Tala','Talia','Talitha','Taliyah','Tallulah','Tamala','Tamara','Tamatha','Tameka',
+      'Tamekia','Tamera','Tami','Tamia','Tamika','Tammi','Tammie','Tammy','Tamra','Tamsin',
+      'Tanaya','Tanesha','Tangela','Tania','Tanika','Tanisha','Tanita','Tanya','Tara','Tarah',
+      'Taryn','Tasha','Tasia','Tasmin','Tatiana','Tatum','Tatyana','Tawana','Tawanda','Tawanna',
+      'Tawnya','Taya','Tayah','Tayler','Taylor','Taylah','Teagan','Teanna','Teena','Tegan',
+      'Teigan','Teira','Tela','Telma','Temeka','Tempie','Tena','Tenesha','Tenisha','Teresa',
+      'Teresita','Teressa','Teri','Terra','Terri','Terrie','Terry','Tess','Tessa','Tessia',
+      'Teva','Thalia','Thea','Thelma','Theodora','Theodosia','Theola','Theresa','Therese','Theresia',
+      'Thomasina','Thora','Tia','Tiana','Tianna','Tiara','Tiera','Tiffany','Tiffaney','Tiffani',
+      'Tiffanie','Tilda','Tilly','Timothea','Tina','Tisha','Tish','Toby','Tod','Toma',
+      'Tomasa','Tomeka','Tomika','Tommie','Toni','Tonia','Tonya','Tori','Torie','Torri',
+      'Torrie','Tory','Tosha','Tova','Tracee','Tracey','Traci','Tracie','Tracy','Tranquila',
+      'Treasure','Treena','Trena','Tressa','Tressie','Tricia','Trina','Trini','Trinity','Trish',
+      'Trisha','Trista','Tristan','Trixie','Tricia','Trudy','Tula','Twila','Tyra','Ulrica',
+      'Uma','Una','Unique','Unity','Urania','Urbana','Uriel','Ursula','Vada','Val',
+      'Valarie','Valencia','Valene','Valentina','Valentine','Valeria','Valerie','Valery','Vallie','Valorie',
+      'Vanda','Vanesa','Vanessa','Vania','Vanita','Vanna','Vannessa','Vara','Varda','Vashti',
+      'Veda','Veena','Vega','Velda','Velia','Vella','Velma','Velva','Vena','Venessa',
+      'Venetia','Venice','Venita','Vera','Verda','Verena','Verla','Verlene','Verna','Veronica',
+      'Versie','Vertie','Vesper','Vesta','Veta','Vetta','Via','Vicenta','Vicki','Vickie',
+      'Vicky','Victoria','Victorina','Vida','Vikki','Vilma','Vina','Vincenza','Vine','Vinita',
+      'Vinny','Viola','Violet','Violeta','Violetta','Virgie','Virgil','Virginia','Viva','Vivian',
+      'Viviana','Vivien','Vivienne','Vonnie','Wanda','Wava','Waverly','Wendy','Whitley','Whitney',
+      'Wilda','Willa','Willene','Willia','Williams','Willie','Willodean','Willow','Wilma','Winifred',
+      'Winnie','Winnifred','Winona','Winter','Wynne','Xandra','Xanthe','Xaria','Xaviera','Xena',
+      'Xenia','Xiomara','Xochitl','Xylia','Yadira','Yahaira','Yaira','Yamile','Yamilet','Yamileth',
+      'Yana','Yancy','Yara','Yaretzi','Yaritza','Yasmin','Yasmina','Yasmine','Yazmin','Yelena',
+      'Yen','Yendi','Yesenia','Yetta','Yolanda','Yolande','Yolonda','Yoselin','Yvette','Yvonne',
+      'Zada','Zaida','Zaira','Zakia','Zala','Zali','Zana','Zandra','Zara','Zarah',
+      'Zaria','Zarina','Zayda','Zaylee','Zayra','Zea','Zelda','Zelia','Zella','Zelma',
+      'Zena','Zenaida','Zenobia','Zera','Zeriah','Zeta','Zetta','Zia','Zina','Zita',
+      'Ziva','Zoe','Zoey','Zoila','Zola','Zona','Zora','Zoraida','Zoya','Zula',
+      'Zulema','Zulma','Zuriel','Zuri'
+    ];
+
+    const LAST_NAMES = [
+      'Smith','Johnson','Williams','Brown','Jones','Garcia','Miller','Davis','Rodriguez','Martinez',
+      'Hernandez','Lopez','Gonzalez','Wilson','Anderson','Thomas','Taylor','Moore','Jackson','Martin',
+      'Lee','Perez','Thompson','White','Harris','Sanchez','Clark','Ramirez','Lewis','Robinson',
+      'Walker','Young','Allen','King','Wright','Scott','Torres','Nguyen','Hill','Flores',
+      'Green','Adams','Nelson','Baker','Hall','Rivera','Campbell','Mitchell','Carter','Roberts',
+      'Gomez','Phillips','Evans','Turner','Diaz','Parker','Cruz','Edwards','Collins','Reyes',
+      'Stewart','Morris','Morales','Murphy','Cook','Rogers','Gutierrez','Ortiz','Morgan','Cooper',
+      'Peterson','Bailey','Reed','Kelly','Howard','Ramos','Kim','Cox','Ward','Richardson',
+      'Watson','Brooks','Chavez','Wood','James','Bennett','Gray','Mendoza','Ruiz','Hughes',
+      'Price','Alvarez','Castillo','Sanders','Patel','Myers','Long','Ross','Foster','Jimenez',
+      'Powell','Jenkins','Perry','Russell','Sullivan','Bell','Coleman','Butler','Henderson','Barnes',
+      'Gonzales','Fisher','Vasquez','Simmons','Romero','Jordan','Patterson','Alexander','Hamilton','Graham',
+      'Reynolds','Griffin','Wallace','Moreno','West','Cole','Hayes','Bryant','Herrera','Gibson',
+      'Ellis','Tran','Medina','Aguilar','Stevens','Murray','Ford','Castro','Marshall','Owens',
+      'Harrison','Fernandez','Mcdonald','Woods','Washington','Kennedy','Wells','Vargas','Henry','Chen',
+      'Freeman','Webb','Tucker','Guzman','Burns','Crawford','Olson','Simpson','Porter','Hunter',
+      'Gordon','Mendez','Silva','Shaw','Snyder','Mason','Dixon','Munoz','Hunt','Hicks',
+      'Holmes','Palmer','Wagner','Black','Robertson','Boyd','Rose','Stone','Salazar','Fox',
+      'Warren','Mills','Meyer','Rice','Schmidt','Garza','Daniels','Ferguson','Nichols','Stephens',
+      'Soto','Weaver','Ryan','Gardner','Payne','Grant','Dunn','Kelley','Spencer','Hawkins',
+      'Arnold','Pierce','Vazquez','Hansen','Peters','Santos','Hart','Bradley','Knight','Elliott',
+      'Cunningham','Duncan','Armstrong','Hudson','Carroll','Lane','Riley','Andrews','Johnston','Ray',
+      'Carr','Cole','Richards','Willis','Matthews','Chapman','Lawrence','Garrett','Vargas','Watkins',
+      'Greene','Nolan','Estes','Mcbride','Veiga','Barnett','Walsh','Burgess','Nunez','Castaneda',
+      'Caldwell','Lowe','Moody','Quinn','Powers','Robbins','Rhodes','Francis','Goodman','Adkins',
+      'Webster','Schultz','Newman','Mann','Lovett','Horton','Barton','Walton','Cannon','Strickland'
+    ];
+
+    const COMPANIES = [
+      'Northstar Systems','BlueRidge Holdings','ClearPath Group','Harborline Logistics','Crestview Partners',
+      'Ironwood Dynamics','Silverline Media','Redwood Ventures','Oakridge Services','Suncrest Labs',
+      'Brightway Retail','Cedar Creek Corp','Maplewood Advisors','Pinecrest Supply','Stonebridge Works',
+      'Falcon Ridge Co','Highland Global','Meadowlark Health','Riverbend Energy','Southgate Tech',
+      'Summit Peak Group','Westbrook Capital','Evergreen Freight','Beacon Hill Co','Silverton Trade',
+      'Lakeshore Foods','Timberline Builders','Copperfield Group','Windward Marine','Greenleaf Studio'
+    ];
+
+    const SENDER_PRESETS = [
+      'Service Team','Client Desk','Account Notice','P7M Dispatch','Operations Desk','Billing & Records',
+      'Member Support','Document Center','Partner Relations','Compliance Desk','Case Coordinator','Updates Team'
+    ];
+
+    const GREETING_PRESETS = [
+      'Hello {{name}},','Hi {{name}},','Dear {{name}},','Greetings {{name}},','Good day {{name}},','Hi there {{name}},',
+      'Welcome {{name}},','Hello {{name}} ({{company}}),','Dear {{name}} — {{company}},','Hi {{name}} from {{company}},','Good morning {{name}},','Good afternoon {{name}},'
+    ];
+
+    const CLOSING_PRESETS = [
+      'Kind regards,','Best regards,','Warm regards,','Sincerely,','Thank you,','With appreciation,',
+      'Best wishes,','Regards,','Respectfully,','Cheers,','At your service,','Talk soon,'
+    ];
+
+    let stopRequested = false;
+    let activeTempBundle = null;
+
     window.addEventListener('DOMContentLoaded', () => {
       if (localStorage.getItem('p7m_key')) document.getElementById('apiKey').value = localStorage.getItem('p7m_key');
       if (localStorage.getItem('p7m_from')) document.getElementById('fromEmail').value = localStorage.getItem('p7m_from');
       if (localStorage.getItem('p7m_ctx')) document.getElementById('manualContext').value = localStorage.getItem('p7m_ctx');
     });
+
+    function toggleCustom(selectId, boxId) {
+      const val = document.getElementById(selectId).value;
+      const box = document.getElementById(boxId);
+      if (val === 'custom') box.classList.add('active');
+      else box.classList.remove('active');
+    }
 
     function logMsg(msg, cls = 'info') {
       const box = document.getElementById('logs');
@@ -371,6 +848,13 @@
       return out;
     }
 
+    function pickRandomIdentity() {
+      const fn = FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)];
+      const ln = LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)];
+      const co = COMPANIES[Math.floor(Math.random() * COMPANIES.length)];
+      return { fullName: `${fn} ${ln}`, company: co };
+    }
+
     function escapeHtml(str) {
       return str
         .replace(/&/g, '&amp;')
@@ -379,98 +863,299 @@
         .replace(/"/g, '&quot;');
     }
 
-    function parseContacts(raw) {
+    function parseContacts(raw, mode, customOverride) {
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const seen = new Set();
       const contacts = [];
+      let skippedDupes = 0;
+
       for (const line of lines) {
         const parts = line.split(/[,;|]+/).map(p => p.trim());
         const email = parts.find(p => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p));
         if (!email) continue;
+        const lowerEmail = email.toLowerCase();
+        if (seen.has(lowerEmail)) {
+          skippedDupes++;
+          continue;
+        }
+        seen.add(lowerEmail);
+
         const others = parts.filter(p => p !== email);
-        const localPart = email.split('@')[0].replace(/[._-]+/g, ' ');
-        const inferredName = others[0] || localPart.replace(/\b\w/g, c => c.toUpperCase());
         const domain = email.split('@')[1].toLowerCase();
-        const inferredCompany = others[1] || domain.split('.')[0].replace(/\b\w/g, c => c.toUpperCase());
-        contacts.push({ email, name: inferredName, company: inferredCompany, domain });
+        const generated = pickRandomIdentity();
+
+        let name = generated.fullName;
+        let company = generated.company;
+
+        if (mode === 'csv_with_fallback') {
+          if (others[0]) name = others[0];
+          if (others[1]) company = others[1];
+        } else if (mode === 'custom' && customOverride) {
+          name = customOverride;
+          if (others[1]) company = others[1];
+        }
+
+        contacts.push({ email: lowerEmail, name, company, domain });
       }
-      return contacts;
+      return { contacts, skippedDupes };
     }
 
-    function analyzeInputs() {
-      const raw = document.getElementById('recipients').value;
-      const subject = document.getElementById('subject').value.trim();
-      const body = document.getElementById('bodyInput').value.trim();
-      const ctx = document.getElementById('manualContext').value.trim();
-      const file = document.getElementById('fileInput').files[0];
-      const contacts = parseContacts(raw);
+    async function queryDnsMultiApi(name, rrType) {
+      const endpoints = [
+        {
+          provider: 'Google DNS',
+          url: `https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${encodeURIComponent(rrType)}`,
+          headers: {}
+        },
+        {
+          provider: 'Cloudflare DoH',
+          url: `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${encodeURIComponent(rrType)}`,
+          headers: { 'Accept': 'application/dns-json' }
+        }
+      ];
 
-      const domainCounts = {};
-      contacts.forEach(c => {
-        domainCounts[c.domain] = (domainCounts[c.domain] || 0) + 1;
-      });
-      const topDomains = Object.entries(domainCounts)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 4)
-        .map(([d, cnt]) => `${d} (${cnt})`)
-        .join(', ') || 'None';
-
-      const combined = `${subject} ${body} ${ctx}`;
-      const flags = [];
-      if (/^(re:|fwd:|fw:)/i.test(subject)) flags.push('Subject starts with RE:/FWD: (can trigger filter scrutiny if not a true reply)');
-      if (/urgent|act now|free money|winner|click here|guaranteed/i.test(combined)) {
-        flags.push('High-pressure promotional/spam keywords detected');
+      for (const ep of endpoints) {
+        try {
+          const res = await fetch(ep.url, { headers: ep.headers });
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (typeof json.Status === 'number') {
+            return { ok: true, provider: ep.provider, answers: json.Answer || [], status: json.Status };
+          }
+        } catch (_) {}
       }
-      if (combined.includes('http://')) flags.push('Unencrypted http:// link detected (prefer https://)');
-      if (contacts.length > 25) flags.push('Batch > 25: use higher delay (5–10s) to protect new-domain reputation');
+      return { ok: false, provider: 'None', answers: [], status: -1 };
+    }
 
-      let fileSummary = 'No attachment selected.';
-      if (file) {
-        const kb = (file.size / 1024).toFixed(1);
-        const isBinary = !file.type.startsWith('text/') && !/\.(html?|txt|csv|svg)$/i.test(file.name);
-        fileSummary = `${file.name} (${kb} KB) — ${isBinary ? 'Binary file (raw bytes preserved)' : 'Text/HTML file (safe for comment padding)'}`;
-      }
+    async function runMultiApiDnsCheck() {
+      const fromEmail = document.getElementById('fromEmail').value.trim();
+      const domain = (fromEmail.split('@')[1] || 'vpn-servic.site').trim();
+      logMsg(`Checking DNS for ${domain} via Multi-API failover...`, 'info');
+
+      const dmarcRes = await queryDnsMultiApi(`_dmarc.${domain}`, 'TXT');
+      const dkimRes = await queryDnsMultiApi(`resend._domainkey.${domain}`, 'TXT');
+      const mxRes = await queryDnsMultiApi(domain, 'MX');
+
+      const hasDmarc = dmarcRes.ok && dmarcRes.answers.length > 0;
+      const hasDkim = dkimRes.ok && dkimRes.answers.length > 0;
+      const hasMx = mxRes.ok && mxRes.answers.length > 0;
 
       document.getElementById('analysisBox').innerHTML = `
-        <div><strong>Valid Contacts:</strong> ${contacts.length} | <strong>Domains:</strong> ${topDomains}</div>
-        <div><strong>Attachment:</strong> ${fileSummary}</div>
-        <div><strong>Content Check:</strong> ${flags.length ? `<span style="color:#f59e0b">${flags.join(' • ')}</span>` : '<span style="color:#22c55e">Clean — no obvious spam-trigger patterns found.</span>'}</div>
+        <div><strong>Domain:</strong> ${escapeHtml(domain)} (${dmarcRes.provider})</div>
+        <div><strong>DMARC:</strong> ${hasDmarc ? '<span style="color:#22c55e">OK</span>' : '<span style="color:#f59e0b">Pending</span>'} | <strong>DKIM:</strong> ${hasDkim ? '<span style="color:#22c55e">OK</span>' : '<span style="color:#f59e0b">Pending</span>'} | <strong>MX:</strong> ${hasMx ? '<span style="color:#22c55e">OK</span>' : '<span style="color:#94a3b8">None</span>'}</div>
       `;
-      logMsg(`Analyzed ${contacts.length} contacts and ${file ? file.name : '0 attachments'}.`, 'info');
+      logMsg(`DNS Check -> DMARC:${hasDmarc ? 'OK' : 'MISS'}, DKIM:${hasDkim ? 'OK' : 'MISS'}, MX:${hasMx ? 'OK' : 'NONE'}`, 'ok');
     }
 
-    function applyPlaceholders(template, contact, ref) {
-      return template
+    function analyzeListAndContent() {
+      const mode = document.getElementById('identitySys').value;
+      const customId = document.getElementById('customIdentityInput').value.trim();
+      const { contacts, skippedDupes } = parseContacts(document.getElementById('recipients').value, mode, customId);
+      const subject = document.getElementById('subject').value.trim();
+      const body = document.getElementById('bodyInput').value.trim();
+      const file = document.getElementById('fileInput').files[0];
+
+      const poolSize = FIRST_NAMES.length * LAST_NAMES.length;
+      const flags = [];
+      if (skippedDupes > 0) flags.push(`${skippedDupes} duplicate(s) removed`);
+      if (/^(re:|fwd:|fw:)/i.test(subject)) flags.push('RE:/FWD: prefix detected');
+      if (contacts.length > 25) flags.push('Batch > 25: keep steady pacing to protect new domain');
+
+      document.getElementById('analysisBox').innerHTML = `
+        <div><strong>Contacts:</strong> ${contacts.length} | <strong>Identity Pool:</strong> ${poolSize.toLocaleString()}+ combos | <strong>Attachment:</strong> ${file ? escapeHtml(`${file.name} (${(file.size / 1024).toFixed(1)} KB)`) : 'None'}</div>
+        <div><strong>Notes:</strong> ${flags.length ? `<span style="color:#f59e0b">${flags.join(' • ')}</span>` : '<span style="color:#22c55e">Ready for clean dispatch.</span>'}</div>
+      `;
+      logMsg(`Analyzed ${contacts.length} contacts against ${poolSize.toLocaleString()}+ identity pool.`, 'info');
+    }
+
+    function resolveTokens(str, contact, ref, matrixCode, baseSubject = '') {
+      return str
+        .replace(/\{\{base\}\}/gi, baseSubject)
         .replace(/\{\{name\}\}/gi, contact.name)
         .replace(/\{\{company\}\}/gi, contact.company)
         .replace(/\{\{email\}\}/gi, contact.email)
-        .replace(/\{\{ref\}\}/gi, ref);
+        .replace(/\{\{ref\}\}/gi, ref)
+        .replace(/\{\{matrix\}\}/gi, matrixCode);
     }
 
-    function buildFileName(originalName, customName, addTag) {
-      const base = (customName || originalName || 'document.bin').trim();
-      const dot = base.lastIndexOf('.');
-      const origDot = (originalName || '').lastIndexOf('.');
-      const origExt = origDot > -1 ? originalName.slice(origDot) : '';
-      let stem = dot > -1 ? base.slice(0, dot) : base;
-      let ext = dot > -1 ? base.slice(dot) : origExt;
-      if (addTag) stem = `${stem}_${randRef(4).toLowerCase()}`;
-      return `${stem}${ext}`;
+    function pickSenderName(contact, ref, matrixCode) {
+      const sys = document.getElementById('senderSys').value;
+      if (!document.getElementById('tglSender').checked) return '';
+      if (sys === 'custom') {
+        const val = document.getElementById('customSenderInput').value.trim();
+        return resolveTokens(val || 'Service Team', contact, ref, matrixCode);
+      }
+      if (sys === 'random') {
+        return SENDER_PRESETS[Math.floor(Math.random() * SENDER_PRESETS.length)];
+      }
+      const idx = parseInt(sys.replace('p', ''), 10);
+      return SENDER_PRESETS[idx] || SENDER_PRESETS[0];
     }
 
-    async function makeAttachment(file, customName, addTag, safePad, ref) {
+    function pickGreeting(contact, ref, matrixCode) {
+      const sys = document.getElementById('greetingSys').value;
+      let raw = 'Hello {{name}},';
+      if (sys === 'custom') {
+        raw = document.getElementById('customGreetingInput').value.trim() || 'Hello {{name}},';
+      } else if (sys === 'random') {
+        raw = GREETING_PRESETS[Math.floor(Math.random() * GREETING_PRESETS.length)];
+      } else {
+        const idx = parseInt(sys.replace('g', ''), 10);
+        raw = GREETING_PRESETS[idx] || raw;
+      }
+      return resolveTokens(raw, contact, ref, matrixCode);
+    }
+
+    function pickClosing(contact, ref, matrixCode) {
+      const sys = document.getElementById('closingSys').value;
+      let raw = 'Kind regards,';
+      if (sys === 'custom') {
+        raw = document.getElementById('customClosingInput').value.trim() || 'Kind regards,';
+      } else if (sys === 'random') {
+        raw = CLOSING_PRESETS[Math.floor(Math.random() * CLOSING_PRESETS.length)];
+      } else {
+        const idx = parseInt(sys.replace('c', ''), 10);
+        raw = CLOSING_PRESETS[idx] || raw;
+      }
+      return resolveTokens(raw, contact, ref, matrixCode);
+    }
+
+    function buildSubject(baseSubject, contact, ref, matrixCode) {
+      const resolvedBase = resolveTokens(baseSubject, contact, ref, matrixCode, baseSubject);
+      if (!document.getElementById('tglSubject').checked) return resolvedBase;
+
+      const sys = document.getElementById('subjectSys').value;
+      const styles = [
+        `${resolvedBase} (Ref #${ref})`,
+        `${contact.company} — ${resolvedBase} [${ref}]`,
+        `${resolvedBase} for ${contact.name} (${ref})`,
+        `Notice for ${contact.company}: ${resolvedBase} #${ref}`,
+        `${resolvedBase} • Ref ${ref}`,
+        `Update for ${contact.name} | ${resolvedBase} (${ref})`,
+        `${resolvedBase} — ${contact.company} [Ref ${ref}]`,
+        `Record ${ref}: ${resolvedBase}`,
+        `${contact.name}, ${resolvedBase} (${ref})`,
+        `${resolvedBase} [ID-${ref}]`,
+        `Summary for ${contact.company} — ${resolvedBase} (${ref})`
+      ];
+
+      if (sys === 'custom') {
+        const pat = document.getElementById('customSubjectInput').value.trim() || '{{base}} ({{ref}})';
+        return resolveTokens(pat, contact, ref, matrixCode, resolvedBase);
+      }
+      if (sys === 'random') {
+        return styles[Math.floor(Math.random() * styles.length)];
+      }
+      const idx = parseInt(sys.replace('s', ''), 10);
+      return styles[idx] || styles[0];
+    }
+
+    function buildBody(baseBody, manualCtx, contact, ref, matrixCode) {
+      const inner = resolveTokens(baseBody, contact, ref, matrixCode);
+      const useGreetClose = document.getElementById('tglGreetClose').checked;
+      const greet = useGreetClose ? `<p style="margin:0 0 10px;">${escapeHtml(pickGreeting(contact, ref, matrixCode))}</p>` : '';
+      const close = useGreetClose
+        ? `<p style="margin:12px 0 0;">${escapeHtml(pickClosing(contact, ref, matrixCode))}<br><span style="color:#64748b;font-size:12px;">Reference: ${ref} • ${matrixCode}</span></p>`
+        : `<p style="margin:12px 0 0;color:#64748b;font-size:12px;">Reference: ${ref}</p>`;
+
+      let ctxBlock = '';
+      if (manualCtx) {
+        const resolvedCtx = escapeHtml(resolveTokens(manualCtx, contact, ref, matrixCode)).replace(/\r?\n/g, '<br>');
+        ctxBlock = `<hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0;"><p style="color:#475569;font-size:12px;line-height:1.5;margin:0;">${resolvedCtx}</p>`;
+      }
+
+      const repMode = document.getElementById('repMode').value;
+      if (repMode === 'custom') {
+        const cNote = document.getElementById('customRepInput').value.trim();
+        if (cNote) {
+          ctxBlock += `<p style="color:#64748b;font-size:11px;margin:8px 0 0;">${escapeHtml(resolveTokens(cNote, contact, ref, matrixCode))}</p>`;
+        }
+      }
+
+      const sys = document.getElementById('bodySys').value;
+      const frames = [
+        `<div>${greet}<div>${inner}</div>${close}${ctxBlock}</div>`,
+        `<div style="border:1px solid #e2e8f0;border-radius:8px;padding:14px;">${greet}<div>${inner}</div>${close}${ctxBlock}</div>`,
+        `<div style="border-left:4px solid #0284c7;padding-left:14px;">${greet}<div>${inner}</div>${close}${ctxBlock}</div>`,
+        `<div>${greet}<p>${inner}</p>${close}${ctxBlock}</div>`,
+        `<div>${greet}<div style="background:#f8fafc;padding:12px;border-radius:6px;">${inner}</div>${close}${ctxBlock}</div>`,
+        `<div style="background:#f0f9ff;padding:14px;border-radius:8px;">${greet}<div>${inner}</div>${close}${ctxBlock}</div>`,
+        `<div>${greet}<div>${inner}</div>${close}${ctxBlock}</div>`,
+        `<div><div style="font-size:12px;color:#0284c7;font-weight:700;margin-bottom:8px;">${escapeHtml(contact.company)} • ${ref}</div>${greet}<div>${inner}</div>${close}${ctxBlock}</div>`,
+        `<div>${greet}<div>${inner}</div><hr style="border:none;border-top:1px solid #cbd5e1;margin:10px 0;">${close}${ctxBlock}</div>`,
+        `<div>${greet}<div>${inner}</div>${close}${ctxBlock}</div>`,
+        `<div>${greet}<div>${inner}</div>${close}${ctxBlock}</div>`
+      ];
+
+      if (sys === 'custom') {
+        const pat = document.getElementById('customBodyInput').value.trim() || '{{body}}';
+        const wrapped = pat.replace(/\{\{body\}\}/gi, inner);
+        return `${greet}<div>${resolveTokens(wrapped, contact, ref, matrixCode)}</div>${close}${ctxBlock}`;
+      }
+      if (sys === 'random') {
+        return frames[Math.floor(Math.random() * frames.length)];
+      }
+      const idx = parseInt(sys.replace('b', ''), 10);
+      return frames[idx] || frames[0];
+    }
+
+    function formatAttachmentName(origName, modeIdx, useCustom, customPat, ref) {
+      const dot = origName.lastIndexOf('.');
+      const stem = dot > -1 ? origName.slice(0, dot) : origName;
+      const ext = dot > -1 ? origName.slice(dot) : '';
+      const tag = randRef(4).toLowerCase();
+
+      if (useCustom && customPat) {
+        const cleanPat = customPat.replace(/\{\{ref\}\}/gi, ref);
+        const cDot = cleanPat.lastIndexOf('.');
+        const cStem = cDot > -1 ? cleanPat.slice(0, cDot) : cleanPat;
+        const cExt = cDot > -1 ? cleanPat.slice(cDot) : ext;
+        return `${cStem}${cExt}`;
+      }
+
+      const cleanTitle = stem.replace(/[_-]++/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).replace(/\s+/g, '_');
+      const hyphenated = stem.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+      switch (modeIdx) {
+        case 2:
+        case 7:
+        case 9:
+          return `${cleanTitle}_${tag}${ext}`;
+        case 3:
+          return `${stem}_${tag}${ext}`;
+        case 5:
+          return `${stem}-${tag}${ext}`;
+        case 6:
+          return `${cleanTitle}${ext}`;
+        case 8:
+          return `${hyphenated || 'document'}${ext}`;
+        default:
+          return origName;
+      }
+    }
+
+    async function stageTempAttachment(file, ref, subject, bodyHtml) {
+      const sys = document.getElementById('attachSys').value;
+      const isCustom = sys === 'custom';
+      const customPat = document.getElementById('customAttachInput').value.trim();
+      let modeIdx = 0;
+      if (sys === 'random') modeIdx = Math.floor(Math.random() * 11);
+      else if (!isCustom) modeIdx = parseInt(sys.replace('a', ''), 10) || 0;
+
       const buf = await file.arrayBuffer();
       let bytes = new Uint8Array(buf);
       const isText = file.type.startsWith('text/') || /\.(html?|txt|csv|svg)$/i.test(file.name);
 
-      if (safePad && isText) {
-        const comment = /\.html?$/i.test(file.name)
-          ? `\n<!-- id:${ref} -->\n`
-          : `\n# id:${ref}\n`;
-        const extra = new TextEncoder().encode(comment);
-        const out = new Uint8Array(bytes.length + extra.length);
-        out.set(bytes, 0);
-        out.set(extra, bytes.length);
-        bytes = out;
+      // Only add comment padding to text/HTML modes (4 and 5) so binary files like PDFs stay valid
+      if ((modeIdx === 4 || modeIdx === 5) && isText) {
+        const pad = /\.html?$/i.test(file.name)
+          ? `\n<!-- temp-ref:${ref} -->\n`
+          : `\n# temp-ref:${ref}\n`;
+        const padBytes = new TextEncoder().encode(pad);
+        const merged = new Uint8Array(bytes.length + padBytes.length);
+        merged.set(bytes, 0);
+        merged.set(padBytes, bytes.length);
+        bytes = merged;
       }
 
       let bin = '';
@@ -479,35 +1164,49 @@
         bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
       }
 
+      const finalName = formatAttachmentName(file.name, modeIdx, isCustom, customPat, ref);
+
+      // Temporary memory bundle snapshot per send
+      activeTempBundle = {
+        stagedAt: Date.now(),
+        ref,
+        subject,
+        bodyBytes: bodyHtml.length,
+        filename: finalName,
+        byteLength: bytes.length
+      };
+
       return {
-        filename: buildFileName(file.name, customName, addTag),
+        filename: finalName,
         content: btoa(bin)
       };
     }
 
     const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-    async function dispatchAll() {
+    function stopBatch() {
+      stopRequested = true;
+      logMsg('Stop requested — finishing current step and halting batch...', 'warn');
+    }
+
+    async function dispatchBatch() {
       const apiKey = document.getElementById('apiKey').value.trim();
       const fromEmail = document.getElementById('fromEmail').value.trim();
-      const rawNames = document.getElementById('senderNames').value;
-      const contacts = parseContacts(document.getElementById('recipients').value);
+      const idMode = document.getElementById('identitySys').value;
+      const customId = document.getElementById('customIdentityInput').value.trim();
+      const { contacts } = parseContacts(document.getElementById('recipients').value, idMode, customId);
       const baseSubject = document.getElementById('subject').value.trim();
       const baseBody = document.getElementById('bodyInput').value.trim();
       const manualCtx = document.getElementById('manualContext').value.trim();
-      const customName = document.getElementById('customName').value.trim();
       const delayMs = (parseFloat(document.getElementById('delaySec').value) || 3) * 1000;
       const file = document.getElementById('fileInput').files[0];
 
-      const tPers = document.getElementById('tglPersonalize').checked;
-      const tSender = document.getElementById('tglSenderRot').checked;
-      const tSub = document.getElementById('tglSubTag').checked;
-      const tFile = document.getElementById('tglFileTag').checked;
-      const tPad = document.getElementById('tglTextPad').checked;
+      const tApiCheck = document.getElementById('tglApiCheck').checked;
+      const tTempStage = document.getElementById('tglTempStage').checked;
       const tHdr = document.getElementById('tglHeader').checked;
 
       if (!apiKey || !fromEmail || !contacts.length || !baseSubject || !baseBody) {
-        logMsg('Missing API Key, Verified Sending Email, valid contacts, Subject, or Body.', 'err');
+        logMsg('Fill in API Key, Verified Sending Email, valid recipients, Subject, and Body.', 'err');
         return;
       }
 
@@ -515,50 +1214,61 @@
       localStorage.setItem('p7m_from', fromEmail);
       localStorage.setItem('p7m_ctx', manualCtx);
 
-      const namePool = rawNames.split(',').map(s => s.trim()).filter(Boolean);
-      const openings = ['Hello', 'Hi', 'Greetings', 'Good day'];
-      const closings = ['Best regards,', 'Kind regards,', 'Warm regards,', 'Sincerely,'];
-
-      const btn = document.getElementById('sendBtn');
+      stopRequested = false;
+      const sendBtn = document.getElementById('sendBtn');
+      const stopBtn = document.getElementById('stopBtn');
       const pill = document.getElementById('statusPill');
-      btn.disabled = true;
+      sendBtn.disabled = true;
+      stopBtn.disabled = false;
 
       for (let i = 0; i < contacts.length; i++) {
+        if (stopRequested) {
+          logMsg(`Stopped by user at ${i}/${contacts.length}.`, 'warn');
+          break;
+        }
+
         const c = contacts[i];
         const ref = randRef(6);
+        const matrixCode = `MX-${Math.floor(Math.random() * 90000 + 10000).toString(36).toUpperCase()}`;
         pill.textContent = `Sending ${i + 1}/${contacts.length}`;
 
-        let displayName = namePool.length ? namePool[i % namePool.length] : '';
-        if (tSender && namePool.length > 1) {
-          displayName = namePool[Math.floor(Math.random() * namePool.length)];
-        }
-        const formattedFrom = displayName ? `${displayName} <${fromEmail}>` : fromEmail;
-
-        let subj = tPers ? applyPlaceholders(baseSubject, c, ref) : baseSubject;
-        if (tSub && !subj.includes(ref)) subj = `${subj} (Ref #${ref})`;
-
-        let body = tPers ? applyPlaceholders(baseBody, c, ref) : baseBody;
-        if (tPers) {
-          const openWord = openings[Math.floor(Math.random() * openings.length)];
-          const closeWord = closings[Math.floor(Math.random() * closings.length)];
-          body = `<p>${openWord} ${c.name},</p><div>${body}</div><p>${closeWord}<br><span style="color:#64748b;font-size:12px;">Reference: ${ref}</span></p>`;
+        if (tApiCheck) {
+          const mxCheck = await queryDnsMultiApi(c.domain, 'MX');
+          const aCheck = mxCheck.answers.length ? mxCheck : await queryDnsMultiApi(c.domain, 'A');
+          if (!aCheck.ok || aCheck.answers.length === 0) {
+            logMsg(`SKIP -> ${c.email} (no MX/A via ${aCheck.provider})`, 'warn');
+            if (i < contacts.length - 1 && !stopRequested) await sleep(delayMs);
+            continue;
+          }
         }
 
-        if (manualCtx) {
-          const resolvedCtx = escapeHtml(applyPlaceholders(manualCtx, c, ref)).replace(/\r?\n/g, '<br>');
-          body += `<hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0;"><p style="color:#475569;font-size:12px;line-height:1.5;">${resolvedCtx}</p>`;
-        }
+        if (stopRequested) break;
+
+        const senderName = pickSenderName(c, ref, matrixCode);
+        const formattedFrom = senderName ? `${senderName} <${fromEmail}>` : fromEmail;
+        const subj = buildSubject(baseSubject, c, ref, matrixCode);
+        const htmlBody = buildBody(baseBody, manualCtx, c, ref, matrixCode);
 
         const payload = {
           from: formattedFrom,
           to: [c.email],
           subject: subj,
-          html: body
+          html: htmlBody
         };
 
-        if (tHdr) payload.headers = { 'X-Contract-Ref': ref };
+        if (tHdr) {
+          payload.headers = {
+            'X-Contract-Ref': ref,
+            'X-Matrix-Code': matrixCode
+          };
+        }
+
         if (file) {
-          payload.attachments = [await makeAttachment(file, customName, tFile, tPad, ref)];
+          const att = await stageTempAttachment(file, ref, subj, htmlBody);
+          payload.attachments = [att];
+          if (tTempStage) {
+            logMsg(`STAGED -> ${att.filename} (${activeTempBundle.byteLength}B) for ${c.email}`, 'info');
+          }
         }
 
         try {
@@ -572,20 +1282,26 @@
           });
           const data = await res.json();
           if (res.ok) {
-            logMsg(`SENT -> ${c.email} | From: ${formattedFrom} | Ref: ${ref}`, 'ok');
+            logMsg(`SENT -> ${c.email} | ${c.name} | ${senderName || fromEmail} | ${ref}`, 'ok');
           } else {
             logMsg(`FAIL -> ${c.email}: ${data.message || JSON.stringify(data)}`, 'err');
           }
         } catch (err) {
           logMsg(`ERR -> ${c.email}: ${err.message}`, 'err');
+        } finally {
+          // Clear temporary staging slot after each send
+          activeTempBundle = null;
         }
 
-        if (i < contacts.length - 1) await sleep(delayMs);
+        if (i < contacts.length - 1 && !stopRequested) {
+          await sleep(delayMs);
+        }
       }
 
-      pill.textContent = 'Completed';
-      btn.disabled = false;
-      logMsg('All contracts processed.', 'info');
+      pill.textContent = stopRequested ? 'Stopped' : 'Completed';
+      sendBtn.disabled = false;
+      stopBtn.disabled = true;
+      logMsg(stopRequested ? 'Batch halted cleanly.' : 'Batch run complete.', 'info');
     }
   </script>
 </body>
