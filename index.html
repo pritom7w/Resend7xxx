@@ -72,7 +72,7 @@
       margin-bottom: 6px;
       font-weight: 600;
     }
-    input, textarea, select {
+    input, textarea {
       width: 100%;
       background: rgba(4, 7, 14, 0.88);
       border: 1px solid var(--border);
@@ -82,7 +82,7 @@
       font-size: 0.9rem;
       outline: none;
     }
-    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    input:focus, textarea:focus { border-color: var(--accent); }
     textarea { min-height: 95px; resize: vertical; }
     .box {
       background: rgba(6, 10, 18, 0.75);
@@ -234,18 +234,9 @@
         <input type="text" id="subject" placeholder="Agreement & Document Update for {{company}} ({{ref}})" />
       </div>
 
-      <div class="grid">
-        <div class="field">
-          <label>Body Mode</label>
-          <select id="bodyMode">
-            <option value="html">HTML</option>
-            <option value="text">Plain Text</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Custom Attachment Base Name (Optional)</label>
-          <input type="text" id="customName" placeholder="Contract_Packet.pdf" />
-        </div>
+      <div class="field">
+        <label>Custom Attachment Base Name (Optional)</label>
+        <input type="text" id="customName" placeholder="Contract_Packet.pdf" />
       </div>
 
       <div class="field">
@@ -258,6 +249,11 @@
       <div class="field">
         <label>Email Body * (Supports {{name}}, {{company}}, {{email}}, {{ref}})</label>
         <textarea id="bodyInput" placeholder="Here is the document for {{name}} regarding {{company}}."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Manual Context / Reputation Note (Plain Readable Text — Supports {{name}}, {{company}}, {{ref}})</label>
+        <textarea id="manualContext" style="min-height: 70px;" placeholder="Sent via vpn-servic.site. If you have questions regarding this notice, reply directly to this email."></textarea>
       </div>
 
       <div class="box">
@@ -353,6 +349,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       if (localStorage.getItem('p7m_key')) document.getElementById('apiKey').value = localStorage.getItem('p7m_key');
       if (localStorage.getItem('p7m_from')) document.getElementById('fromEmail').value = localStorage.getItem('p7m_from');
+      if (localStorage.getItem('p7m_ctx')) document.getElementById('manualContext').value = localStorage.getItem('p7m_ctx');
     });
 
     function logMsg(msg, cls = 'info') {
@@ -374,11 +371,18 @@
       return out;
     }
 
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function parseContacts(raw) {
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const contacts = [];
       for (const line of lines) {
-        // Supports comma, semicolon, or pipe separated rows: email,name,company
         const parts = line.split(/[,;|]+/).map(p => p.trim());
         const email = parts.find(p => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p));
         if (!email) continue;
@@ -396,6 +400,7 @@
       const raw = document.getElementById('recipients').value;
       const subject = document.getElementById('subject').value.trim();
       const body = document.getElementById('bodyInput').value.trim();
+      const ctx = document.getElementById('manualContext').value.trim();
       const file = document.getElementById('fileInput').files[0];
       const contacts = parseContacts(raw);
 
@@ -409,19 +414,20 @@
         .map(([d, cnt]) => `${d} (${cnt})`)
         .join(', ') || 'None';
 
+      const combined = `${subject} ${body} ${ctx}`;
       const flags = [];
       if (/^(re:|fwd:|fw:)/i.test(subject)) flags.push('Subject starts with RE:/FWD: (can trigger filter scrutiny if not a true reply)');
-      if (/urgent|act now|free money|winner|click here|guaranteed/i.test(subject + ' ' + body)) {
-        flags.push('High-pressure promotional/spam keywords detected in subject/body');
+      if (/urgent|act now|free money|winner|click here|guaranteed/i.test(combined)) {
+        flags.push('High-pressure promotional/spam keywords detected');
       }
-      if ((subject + ' ' + body).includes('http://')) flags.push('Unencrypted http:// link detected (prefer https://)');
+      if (combined.includes('http://')) flags.push('Unencrypted http:// link detected (prefer https://)');
       if (contacts.length > 25) flags.push('Batch > 25: use higher delay (5–10s) to protect new-domain reputation');
 
       let fileSummary = 'No attachment selected.';
       if (file) {
         const kb = (file.size / 1024).toFixed(1);
         const isBinary = !file.type.startsWith('text/') && !/\.(html?|txt|csv|svg)$/i.test(file.name);
-        fileSummary = `${file.name} (${kb} KB) — ${isBinary ? 'Binary file (will keep raw bytes intact to prevent corruption)' : 'Text/HTML file (safe for comment padding)'}`;
+        fileSummary = `${file.name} (${kb} KB) — ${isBinary ? 'Binary file (raw bytes preserved)' : 'Text/HTML file (safe for comment padding)'}`;
       }
 
       document.getElementById('analysisBox').innerHTML = `
@@ -487,8 +493,8 @@
       const rawNames = document.getElementById('senderNames').value;
       const contacts = parseContacts(document.getElementById('recipients').value);
       const baseSubject = document.getElementById('subject').value.trim();
-      const bodyMode = document.getElementById('bodyMode').value;
       const baseBody = document.getElementById('bodyInput').value.trim();
+      const manualCtx = document.getElementById('manualContext').value.trim();
       const customName = document.getElementById('customName').value.trim();
       const delayMs = (parseFloat(document.getElementById('delaySec').value) || 3) * 1000;
       const file = document.getElementById('fileInput').files[0];
@@ -507,6 +513,7 @@
 
       localStorage.setItem('p7m_key', apiKey);
       localStorage.setItem('p7m_from', fromEmail);
+      localStorage.setItem('p7m_ctx', manualCtx);
 
       const namePool = rawNames.split(',').map(s => s.trim()).filter(Boolean);
       const openings = ['Hello', 'Hi', 'Greetings', 'Good day'];
@@ -534,18 +541,19 @@
         if (tPers) {
           const openWord = openings[Math.floor(Math.random() * openings.length)];
           const closeWord = closings[Math.floor(Math.random() * closings.length)];
-          if (bodyMode === 'html') {
-            body = `<p>${openWord} ${c.name},</p>${body}<p>${closeWord}<br><span style="color:#64748b;font-size:12px;">Reference: ${ref}</span></p>`;
-          } else {
-            body = `${openWord} ${c.name},\n\n${body}\n\n${closeWord}\nReference: ${ref}`;
-          }
+          body = `<p>${openWord} ${c.name},</p><div>${body}</div><p>${closeWord}<br><span style="color:#64748b;font-size:12px;">Reference: ${ref}</span></p>`;
+        }
+
+        if (manualCtx) {
+          const resolvedCtx = escapeHtml(applyPlaceholders(manualCtx, c, ref)).replace(/\r?\n/g, '<br>');
+          body += `<hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0;"><p style="color:#475569;font-size:12px;line-height:1.5;">${resolvedCtx}</p>`;
         }
 
         const payload = {
           from: formattedFrom,
           to: [c.email],
           subject: subj,
-          [bodyMode]: body
+          html: body
         };
 
         if (tHdr) payload.headers = { 'X-Contract-Ref': ref };
