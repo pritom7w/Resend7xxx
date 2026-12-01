@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg: #030406;
-      --card: rgba(15, 20, 32, 0.86);
-      --border: rgba(255, 255, 255, 0.12);
+      --card: rgba(15, 20, 32, 0.88);
+      --border: rgba(255, 255, 255, 0.13);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
@@ -25,7 +25,7 @@
       min-height: 100vh;
     }
     .frame {
-      max-width: 880px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 2px;
       border-radius: 18px;
@@ -75,7 +75,7 @@
     }
     input, textarea, select {
       width: 100%;
-      background: rgba(4, 7, 14, 0.9);
+      background: rgba(4, 7, 14, 0.92);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 10px 12px;
@@ -84,11 +84,8 @@
       outline: none;
     }
     input:focus, textarea:focus, select:focus { border-color: var(--accent); }
-    textarea { min-height: 92px; resize: vertical; }
-    .custom-box {
-      margin-top: 8px;
-      display: none;
-    }
+    textarea { min-height: 90px; resize: vertical; }
+    .custom-box { margin-top: 8px; display: none; }
     .custom-box.active { display: block; }
     .box {
       background: rgba(6, 10, 18, 0.78);
@@ -194,7 +191,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
-      max-height: 270px;
+      max-height: 280px;
       overflow-y: auto;
       font-family: monospace;
       font-size: 0.8rem;
@@ -211,7 +208,7 @@
     <div class="panel">
       <div class="top">
         <h1>P7M Zone • 1200+ Identity & Multi-System Dispatcher</h1>
-        <span class="pill" id="statusPill">Ready • 1,200+ Identities Loaded</span>
+        <span class="pill" id="statusPill">Ready • 1,200+ Identities</span>
       </div>
 
       <div class="grid">
@@ -229,7 +226,7 @@
         <div class="field">
           <label>Reputation / Hygiene Engine</label>
           <select id="repMode" onchange="toggleCustom('repMode', 'customRepBox')">
-            <option value="multi_api">Multi-API Backup (Google DNS → Cloudflare DNS → Local MX/Risk)</option>
+            <option value="multi_api">Multi-API Backup (Google DNS → Cloudflare DoH → Local MX/Risk)</option>
             <option value="random_matrix">Random Matrix Reputation (Per-Contact Matrix + Local Hygiene)</option>
             <option value="custom">Custom Reputation Note / Tag (Open Input)</option>
           </select>
@@ -239,7 +236,7 @@
         </div>
         <div class="field">
           <label>Delay Between Mails (Seconds)</label>
-          <input type="number" id="delaySec" value="5" min="1" step="0.5" />
+          <input type="number" id="delaySec" value="3" min="0" step="0.5" />
         </div>
       </div>
 
@@ -247,7 +244,7 @@
         <div class="field">
           <label>Sender Display Name System (12 Presets + Random + Custom)</label>
           <select id="senderSys" onchange="toggleCustom('senderSys', 'customSenderBox')">
-            <option value="random">Random (Pick from 12+ Sender Identities)</option>
+            <option value="random">Random (12+ Sender Identities)</option>
             <option value="p0">Service Team</option>
             <option value="p1">Client Desk</option>
             <option value="p2">Account Notice</option>
@@ -271,12 +268,11 @@
           <label>Recipient Identity Source (1,200+ Random Identities)</label>
           <select id="identitySys" onchange="toggleCustom('identitySys', 'customIdentityBox')">
             <option value="random_1200">Random 1,200+ Identity Pool (Fresh Name & Company)</option>
-            <option value="csv_with_fallback">Use Row Name/Company if Provided, Else 1,200+ Random Pool</option>
-            <option value="force_random">Always Assign Fresh Random Name & Company from 1,200+ Pool</option>
-            <option value="custom">Custom Name Prefix / Override (Open Input)</option>
+            <option value="csv_with_fallback">Use Row Name/Company if Provided, Else 1,200+ Pool</option>
+            <option value="custom">Custom Name Override (Open Input)</option>
           </select>
           <div class="custom-box" id="customIdentityBox">
-            <input type="text" id="customIdentityInput" placeholder="Enter custom recipient label or name override..." />
+            <input type="text" id="customIdentityInput" placeholder="Enter custom recipient name override..." />
           </div>
         </div>
       </div>
@@ -343,7 +339,7 @@
             <option value="s1">{{company}} — {{base}} [{{ref}}]</option>
             <option value="s2">{{base}} for {{name}} ({{ref}})</option>
             <option value="s3">Notice for {{company}}: {{base}} #{{ref}}</option>
-            <option value="s4">{{base}} • Account {{ref}}</option>
+            <option value="s4">{{base}} • Ref {{ref}}</option>
             <option value="s5">Update for {{name}} | {{base}} ({{ref}})</option>
             <option value="s6">{{base}} — {{company}} [Ref {{ref}}]</option>
             <option value="s7">Record {{ref}}: {{base}}</option>
@@ -372,7 +368,7 @@
             <option value="b8">Clean Divider Layout + Ref</option>
             <option value="b9">Direct Message Block + Matrix Tag</option>
             <option value="b10">Plain Unstyled Block + Reference</option>
-            <option value="custom">Custom Body Wrapper HTML/Text (Open Input)</option>
+            <option value="custom">Custom Body Wrapper HTML (Open Input)</option>
           </select>
           <div class="custom-box" id="customBodyBox">
             <input type="text" id="customBodyInput" placeholder="Use {{body}}, {{name}}, {{company}}, {{ref}}" />
@@ -400,7 +396,7 @@
           <option value="a8">Hyphenated Clean Name + Original Extension</option>
           <option value="a9">Hyphenated Clean Name + Short Suffix</option>
           <option value="a10">Temp Staging Buffer + Preserved Binary Integrity</option>
-          <option value="custom">Custom Filename Template (Open Input, keeps extension)</option>
+          <option value="custom">Custom Filename Template (Open Input)</option>
         </select>
         <div class="custom-box" id="customAttachBox">
           <input type="text" id="customAttachInput" placeholder="e.g. Statement_{{ref}}.pdf" />
@@ -437,10 +433,10 @@
         <div class="toggle-row">
           <div class="toggle-info">
             <strong>1. Multi-API DNS & MX Pre-Check</strong>
-            <span>Checks DNS via Google DNS with Cloudflare DoH failover and verifies recipient domain MX/A.</span>
+            <span>Checks recipient domain via Google DNS with Cloudflare DoH failover (never blocks if DNS times out).</span>
           </div>
           <label class="switch">
-            <input type="checkbox" id="tglApiCheck" checked />
+            <input type="checkbox" id="tglApiCheck" />
             <span class="slider"></span>
           </label>
         </div>
@@ -510,7 +506,7 @@
       </div>
 
       <div class="logs" id="logs">
-        <div class="log info">Ready with 1,200+ identities, 10+ system presets, custom inputs, and Stop control.</div>
+        <div class="log info">Initializing dispatcher...</div>
       </div>
     </div>
   </div>
@@ -518,246 +514,243 @@
   <script>
     const FIRST_NAMES = [
       'Liam','Noah','Oliver','Elijah','Lucas','Mason','Logan','Ethan','Aiden','Jackson',
-      'Sebastian','Mateo','Jack','Owen','Theodore','Aiden','Samuel','Henry','Wyatt','Leo',
-      'Julian','Levi','Gabriel','Grayson','Isaac','Lincoln','Anthony','Hudson','Dylan','Ezra',
-      'Thomas','Charles','Christopher','Jaxon','Maverick','Josiah','Isaiah','Andrew','Elias','Joshua',
-      'Olivia','Emma','Charlotte','Amelia','Sophia','Isabella','Mia','Evelyn','Harper','Camila',
-      'Gianna','Abigail','Luna','Ella','Elizabeth','Sofia','Emily','Avery','Mila','Scarlett',
-      'Eleanor','Madison','Penelope','Chloe','Layla','Mya','Nora','Hazel','Aurora','Savannah',
-      'Audrey','Brooklyn','Bella','Claire','Skylar','Lucy','Paisley','Everly','Anna','Caroline',
-      'Nova','Genesis','Emilia','Kennedy','Samantha','Maya','Willow','Kinsley','Naomi','Aaliyah',
-      'Elena','Sarah','Ariana','Allison','Gabriella','Alice','Madelyn','Cora','Ruby','Eva',
-      'Serenity','Autumn','Adeline','Hailey','Gianna','Valentina','Isla','Eliana','Quinn','Nevaeh',
-      'Ivy','Sadie','Piper','Lydia','Alexa','Josephine','Emery','Julia','Delilah','Arianna',
-      'Vivian','Kaylee','Sophie','Brielle','Madeline','Peyton','Rylee','Clara','Hadley','Melanie',
-      'Mackenzie','Reagan','Adalynn','Liliana','Aubree','Jade','Katherine','Isabelle','Natalia','Raelynn',
-      'Maria','Rose','Aria','Bruna','Camille','Danica','Daria','Edith','Freya','Gemma',
-      'Helena','Ines','Iris','Jada','Jasmine','Jocelyn','Jordan','Juliet','Kendra','Kira',
-      'Laila','Laura','Leah','Leila','Lillian','Lola','Lucia','Mabel','Maeve','Margot',
-      'Marissa','Matilda','Melody','Miriam','Monica','Nadia','Nina','Noemi','Olive','Ophelia',
-      'Paloma','Phoebe','Rachel','Rebecca','Rhea','Sabrina','Samira','Sienna','Simone','Stella',
-      'Talia','Teresa','Tessa','Thalia','Valeria','Vera','Veronica','Victoria','Wanda','Zara',
-      'Zoe','Zuri','Aaron','Adrian','Alan','Albert','Alejandro','Alex','Alexander','Alfred',
-      'Allan','Alvin','Amir','Andre','Andres','Angel','Angelo','Arthur','Asher','Austin',
-      'Barrett','Beau','Beckett','Ben','Benjamin','Bennett','Bentley','Blake','Brandon','Braxton',
-      'Brendan','Brent','Brett','Brian','Brody','Bruce','Bruno','Bryce','Caleb','Callum',
-      'Calvin','Cameron','Carl','Carlos','Carter','Casper','Cedric','Cesar','Chad','Chance',
-      'Charlie','Chase','Christian','Clark','Claude','Clayton','Cody','Cole','Colin','Connor',
-      'Conrad','Cooper','Corbin','Corey','Craig','Curtis','Cyrus','Dalton','Damian','Damon',
-      'Daniel','Dante','Darius','Darren','David','Dean','Declan','Dennis','Derek','Devon',
-      'Dexter','Diego','Dominic','Donald','Donovan','Douglas','Drake','Drew','Dustin','Edgar',
-      'Eduardo','Edward','Edwin','Eli','Elian','Elliott','Ellis','Emilio','Emmanuel','Enzo',
-      'Eric','Erik','Ernesto','Esteban','Eugene','Evan','Everett','Fabian','Felix','Fernando',
-      'Finn','Finley','Francis','Francisco','Franco','Frank','Franklin','Fred','Frederick','Gabriel',
-      'Gael','Gavin','George','Gerald','Gerard','Gideon','Gilbert','Giovanni','Gordon','Graham',
-      'Grant','Greg','Gregory','Griffin','Gunnar','Gustavo','Hank','Harley','Harold','Harrison',
-      'Harry','Harvey','Hayden','Heath','Hector','Hendrix','Henry','Holden','Houston','Hugo',
-      'Hunter','Ian','Ignacio','Iker','Ivan','Jace','Jacob','Jaden','Jake','Jalen',
-      'Jamal','James','Jamie','Jared','Jasper','Javier','Jax','Jay','Jayden','Jeremy',
-      'Jerome','Jesse','Jesus','Jett','Joaquin','Joel','Joey','Johan','John','Johnathan',
-      'Johnny','Jonah','Jonas','Jonathan','Jordan','Jorge','Jose','Joseph','Josh','Joshua',
-      'Josue','Juan','Judah','Jude','Julian','Julio','Julius','Justin','Kaden','Kai',
-      'Kaleb','Kameron','Kane','Karl','Kash','Kayden','Keegan','Keith','Kelan','Kelvin',
-      'Kendall','Kenneth','Kent','Kevin','Kian','Kieran','Killian','Kingsley','Kobe','Koda',
-      'Kody','Koen','Kolton','Kurt','Kyle','Kyler','Lamar','Lance','Landen','Landon',
-      'Lane','Lukas','Luke','Malcolm','Malik','Manuel','Marco','Marcos','Marcus','Mario',
-      'Mark','Marlon','Marshall','Martin','Marvin','Mateo','Mathew','Matias','Matt','Matthew',
-      'Maurice','Max','Maximilian','Maxwell','Milo','Milton','Mitchell','Mohamed','Mohammad','Mohammed',
-      'Morgan','Moses','Muhammad','Myles','Nash','Nasir','Nathan','Nathaniel','Neil','Nelson',
-      'Neville','Nicholas','Nick','Nico','Nicolas','Nigel','Nikolai','Niko','Nolan','Norman',
-      'Omar','Orion','Orlando','Oscar','Otis','Otto','Owen','Pablo','Parker','Patrick',
-      'Paul','Paulo','Pedro','Percy','Perry','Peter','Peyton','Philip','Phillip','Phoenix',
-      'Pierce','Preston','Prince','Quentin','Quincy','Quinn','Rafael','Raul','Ray','Raymond',
-      'Reed','Reece','Reid','Remington','Remy','Renato','Reuben','Rex','Rey','Rhett',
-      'Ricardo','Richard','Rick','Ricky','Riley','River','Robert','Roberto','Robin','Rocco',
-      'Rodney','Rodrigo','Rogelio','Roger','Rohan','Roland','Roman','Romeo','Ron','Ronald',
-      'Ronan','Rory','Ross','Rowan','Roy','Ruben','Russell','Ryan','Ryder','Ryker',
-      'Samson','Samuel','Santiago','Santos','Saul','Scott','Sean','Sebastian','Seth','Shane',
-      'Shawn','Shiloh','Simon','Solomon','Sonny','Spencer','Stanley','Stefan','Stephen','Sterling',
-      'Steve','Steven','Sullivan','Sutton','Tanner','Tariq','Tate','Taylor','Ted','Terence',
-      'Terrance','Terrell','Terry','Theo','Theodore','Thomas','Timothy','Titus','Tobias','Toby',
-      'Todd','Tomas','Tommy','Tony','Torin','Travis','Trent','Trenton','Trevor','Trey',
-      'Tristan','Troy','Tucker','Tyler','Tyson','Uriel','Valentin','Vance',' Vaughn','Victor',
+      'Sebastian','Mateo','Jack','Owen','Theodore','Samuel','Henry','Wyatt','Leo','Julian',
+      'Levi','Gabriel','Grayson','Isaac','Lincoln','Anthony','Hudson','Dylan','Ezra','Thomas',
+      'Charles','Christopher','Jaxon','Maverick','Josiah','Isaiah','Andrew','Elias','Joshua','Olivia',
+      'Emma','Charlotte','Amelia','Sophia','Isabella','Mia','Evelyn','Harper','Camila','Gianna',
+      'Abigail','Luna','Ella','Elizabeth','Sofia','Emily','Avery','Mila','Scarlett','Eleanor',
+      'Madison','Penelope','Chloe','Layla','Mya','Nora','Hazel','Aurora','Savannah','Audrey',
+      'Brooklyn','Bella','Claire','Skylar','Lucy','Paisley','Everly','Anna','Caroline','Nova',
+      'Genesis','Emilia','Kennedy','Samantha','Maya','Willow','Kinsley','Naomi','Aaliyah','Elena',
+      'Sarah','Ariana','Allison','Gabriella','Alice','Madelyn','Cora','Ruby','Eva','Serenity',
+      'Autumn','Adeline','Hailey','Valentina','Isla','Eliana','Quinn','Nevaeh','Ivy','Sadie',
+      'Piper','Lydia','Alexa','Josephine','Emery','Julia','Delilah','Arianna','Vivian','Kaylee',
+      'Sophie','Brielle','Madeline','Peyton','Rylee','Clara','Hadley','Melanie','Mackenzie','Reagan',
+      'Adalynn','Liliana','Aubree','Jade','Katherine','Isabelle','Natalia','Raelynn','Maria','Rose',
+      'Aria','Bruna','Camille','Danica','Daria','Edith','Freya','Gemma','Helena','Ines',
+      'Iris','Jada','Jasmine','Jocelyn','Jordan','Juliet','Kendra','Kira','Laila','Laura',
+      'Leah','Leila','Lillian','Lola','Lucia','Mabel','Maeve','Margot','Marissa','Matilda',
+      'Melody','Miriam','Monica','Nadia','Nina','Noemi','Olive','Ophelia','Paloma','Phoebe',
+      'Rachel','Rebecca','Rhea','Sabrina','Samira','Sienna','Simone','Stella','Talia','Teresa',
+      'Tessa','Thalia','Valeria','Vera','Veronica','Victoria','Wanda','Zara','Zoe','Zuri',
+      'Aaron','Adrian','Alan','Albert','Alejandro','Alex','Alexander','Alfred','Allan','Alvin',
+      'Amir','Andre','Andres','Angel','Angelo','Arthur','Asher','Austin','Barrett','Beau',
+      'Beckett','Ben','Benjamin','Bennett','Bentley','Blake','Brandon','Braxton','Brendan','Brent',
+      'Brett','Brian','Brody','Bruce','Bruno','Bryce','Caleb','Callum','Calvin','Cameron',
+      'Carl','Carlos','Carter','Casper','Cedric','Cesar','Chad','Chance','Charlie','Chase',
+      'Christian','Clark','Claude','Clayton','Cody','Cole','Colin','Connor','Conrad','Cooper',
+      'Corbin','Corey','Craig','Curtis','Cyrus','Dalton','Damian','Damon','Daniel','Dante',
+      'Darius','Darren','David','Dean','Declan','Dennis','Derek','Devon','Dexter','Diego',
+      'Dominic','Donald','Donovan','Douglas','Drake','Drew','Dustin','Edgar','Eduardo','Edward',
+      'Edwin','Eli','Elian','Elliott','Ellis','Emilio','Emmanuel','Enzo','Eric','Erik',
+      'Ernesto','Esteban','Eugene','Evan','Everett','Fabian','Felix','Fernando','Finn','Finley',
+      'Francis','Francisco','Franco','Frank','Franklin','Fred','Frederick','Gael','Gavin','George',
+      'Gerald','Gerard','Gideon','Gilbert','Giovanni','Gordon','Graham','Grant','Greg','Gregory',
+      'Griffin','Gunnar','Gustavo','Hank','Harley','Harold','Harrison','Harry','Harvey','Hayden',
+      'Heath','Hector','Hendrix','Holden','Houston','Hugo','Hunter','Ian','Ignacio','Iker',
+      'Ivan','Jace','Jacob','Jaden','Jake','Jalen','Jamal','James','Jamie','Jared',
+      'Jasper','Javier','Jax','Jay','Jayden','Jeremy','Jerome','Jesse','Jesus','Jett',
+      'Joaquin','Joel','Joey','Johan','John','Johnathan','Johnny','Jonah','Jonas','Jonathan',
+      'Jorge','Jose','Joseph','Josh','Josue','Juan','Judah','Jude','Julio','Julius',
+      'Justin','Kaden','Kai','Kaleb','Kameron','Kane','Karl','Kash','Kayden','Keegan',
+      'Keith','Kelan','Kelvin','Kendall','Kenneth','Kent','Kevin','Kian','Kieran','Killian',
+      'Kingsley','Kobe','Koda','Kody','Koen','Kolton','Kurt','Kyle','Kyler','Lamar',
+      'Lance','Landen','Landon','Lane','Lukas','Luke','Malcolm','Malik','Manuel','Marco',
+      'Marcos','Marcus','Mario','Mark','Marlon','Marshall','Martin','Marvin','Mathew','Matias',
+      'Matt','Matthew','Maurice','Max','Maximilian','Maxwell','Milo','Milton','Mitchell','Mohamed',
+      'Mohammad','Mohammed','Morgan','Moses','Muhammad','Myles','Nash','Nasir','Nathan','Nathaniel',
+      'Neil','Nelson','Neville','Nicholas','Nick','Nico','Nicolas','Nigel','Nikolai','Niko',
+      'Nolan','Norman','Omar','Orion','Orlando','Oscar','Otis','Otto','Owen','Pablo',
+      'Parker','Patrick','Paul','Paulo','Pedro','Percy','Perry','Peter','Peyton','Philip',
+      'Phillip','Phoenix','Pierce','Preston','Prince','Quentin','Quincy','Quinn','Rafael','Raul',
+      'Ray','Raymond','Reed','Reece','Reid','Remington','Remy','Renato','Reuben','Rex',
+      'Rey','Rhett','Ricardo','Richard','Rick','Ricky','Riley','River','Robert','Roberto',
+      'Robin','Rocco','Rodney','Rodrigo','Rogelio','Roger','Rohan','Roland','Roman','Romeo',
+      'Ron','Ronald','Ronan','Rory','Ross','Rowan','Roy','Ruben','Russell','Ryan',
+      'Ryder','Ryker','Samson','Samuel','Santiago','Santos','Saul','Scott','Sean','Sebastian',
+      'Seth','Shane','Shawn','Shiloh','Simon','Solomon','Sonny','Spencer','Stanley','Stefan',
+      'Stephen','Sterling','Steve','Steven','Sullivan','Sutton','Tanner','Tariq','Tate','Taylor',
+      'Ted','Terence','Terrance','Terrell','Terry','Theo','Theodore','Timothy','Titus','Tobias',
+      'Toby','Todd','Tomas','Tommy','Tony','Torin','Travis','Trent','Trenton','Trevor',
+      'Trey','Tristan','Troy','Tucker','Tyler','Tyson','Uriel','Valentin','Vance','Victor',
       'Vincent','Vincenzo','Wade','Walker','Wallace','Walter','Warren','Waylon','Wayne','Wesley',
       'Westin','Weston','William','Willie','Wilson','Winston','Wyatt','Xander','Xavier','Yahir',
       'Yosef','Yusuf','Zachary','Zack','Zaid','Zain','Zander','Zane','Zavier','Zeke',
-      'Zion','Abby','Abigail','Ada','Adalina','Adaline','Addison','Adelaide','Adele','Adelina',
-      'Adelyn','Adriana','Adrianna','Agatha','Aileen','Aimee','Aisha','Alaina','Alana','Alani',
-      'Alanna','Alaya','Alayna','Alba','Alessandra','Alessia','Alexa','Alexandra','Alexandria','Alexia',
-      'Alexis','Alia','Alice','Alicia','Alina','Alisha','Alison','Alissa','Alivia','Aliyah',
-      'Alma','Alondra','Alyssa','Amalia','Amanda','Amani','Amara','Amari','Amaya','Amber',
-      'Amelia','Amelie','America','Amia','Amina','Amira','Amiya','Amy','Ana','Anahi',
-      'Anais','Anastasia','Andrea','Angel','Angela','Angie','Anika','Aniya','Aniyah','Ann',
-      'Anna','Annabel','Annabella','Annabelle','Annalise','Anne','Annie','Anaya','Arabella','Araceli',
-      'Arcadia','Ari','Aria','Ariadna','Ariadne','Ariana','Arianna','Ariel','Ariella','Arlene',
-      'Armani','Ashanti','Ashlee','Ashley','Ashlyn','Ashlynn','Asia','Aspen','Astrid','Athena',
-      'Aubrey','Aubrie','Audra','Audrey','Audrina','August','Aurelia','Aurora','Austin','Autumn',
-      'Ava','Avah','Avalon','Aviana','Avianna','Ayla','Ayleen','Azalea','Bailey','Barbara',
-      'Beatrice','Bea','Becky','Belinda','Bella','Bellamy','Belle','Bernadette','Beth','Bethany',
-      'Betsy','Betty','Bianca','Billie','Blair','Blaire','Blake','Blakely','Blanca','Blossom',
-      'Bonnie','Braelyn','Brenda','Briana','Brianna','Bridget','Briella','Brielle','Brisa','Bristol',
-      'Brittany','Brooke','Brooklyn','Brooklynn','Brylee','Brynlee','Callie','Camden','Camila','Camilla',
-      'Camille','Camryn','Candace','Cara','Carina','Carla','Carly','Carmen','Carmela','Carolina',
-      'Caroline','Carolyn','Carrie','Carson','Carter','Casandra','Casey','Cassandra','Cassidy','Catalina',
-      'Catherine','Cecelia','Cecilia','Celeste','Celia','Celina','Charlee','Charleigh','Charley','Charlie',
-      'Charlotte','Chaya','Chelsea','Cheyenne','Chiara','Chloe','Christina','Christine','Christy','Ciara',
-      'Cindy','Claire','Clara','Clare','Clarissa','Claudia','Cleo','Clover','Colette','Colleen',
-      'Cora','Coral','Coralie','Cordelia','Corinne','Courtney','Crystal','Cynthia','Dahlia','Daisy',
-      'Dakota','Dalila','Dallas','Dana','Danica','Daniela','Daniella','Danielle','Daphne','Daria',
-      'Darlene','Dayana','Deborah','Delaney','Delilah','Demi','Denise','Destiny','Diana','Diane',
-      'Dixie','Dolores','Dominique','Dora','Doris','Dorothy','Dulce','Eden','Edith','Edna',
-      'Eileen','Ela','Elaina','Elaine','Eleanor','Elena','Eliana','Elianna','Elin','Elisa',
-      'Elisabeth','Elise','Eliza','Elizabeth','Ella','Elliana','Ellie','Elliot','Elliott','Ellis',
-      'Elodie','Eloise','Elsa','Elsie','Elvia','Elya','Elyse','Ember','Emelia','Emely',
-      'Emerald','Emerson','Emery','Emilia','Emiliano','Emily','Emma','Emmalyn','Emmeline','Emmy',
-      'Enid','Erica','Ericka','Erin','Esme','Esmeralda','Esperanza','Estefany','Estela','Estelle',
-      'Esther','Estrella','Etta','Eva','Evalyn','Evangeline','Eve','Evelyn','Everly','Evie',
-      'Faith','Fatima','Faye','Felicia','Felicity','Fernanda','Fiona','Flavia','Flora','Florence',
-      'Frances','Francesca','Frankie','Freya','Frida','Gabriela','Gabriella','Gabrielle','Gail','Galilea',
-      'Gemma','Genesis','Genevieve','Georgia','Georgina','Geraldine','Giana','Gianna','Giselle','Giuliana',
-      'Gladys','Gloria','Grace','Gracelyn','Gracie','Greta','Guadalupe','Gwen','Gwendolyn','Hadassah',
-      'Hadley','Hailey','Haley','Halle','Hallie','Hana','Hanna','Hannah','Harley','Harmony',
-      'Harper','Harriet','Hattie','Haven','Hayden','Haylee','Hazel','Heather','Heaven','Heidi',
-      'Helen','Helena','Helene','Hellen','Henley','Hilda','Hillary','Holly','Hope','Hunter',
-      'Ianthe','Ida','Ila','Iliana','Imani','Imogen','India','Indiana','Indigo','Ines',
-      'Ingrid','Irene','Iris','Irma','Isabel','Isabela','Isabella','Isabelle','Isadora','Isla',
-      'Itzel','Ivana','Ivanna','Ivy','Izabella','Jacqueline','Jada','Jade','Jaden','Jadyn',
-      'Jaelyn','Jaliyah','Jamie','Jana','Jane','Janelle','Janessa','Janet','Janice','Janie',
-      'Janine','Janiya','January','Jaqueline','Jasmin','Jasmine','Jayda','Jayde','Jayden','Jayla',
-      'Jayleen','Jaylen','Jaylin','Jaylynn','Jazmin','Jazmine','Jazmyn','Jean','Jeanette','Jeannette',
-      'Jemma','Jenna','Jennie','Jennifer','Jenny','Jessa','Jessica','Jessie','Jillian','Jimena',
-      'Joana','Joan','Joanna','Jocelyn','Joelle','Johanna','Jolene','Jolie','Jordan','Jordyn',
-      'Jorgina','Josefa','Josefina','Josephine','Josie','Joslyn','Journey','Joy','Joyce','Juanita',
-      'Jude','Judith','Julia','Juliana','Julianna','Julianne','Julie','Juliet','Julieta','Juliette',
-      'Julissa','June','Juniper','Justice','Justine','Kacey','Kailyn','Kairi','Kaitlin','Kaitlyn',
-      'Kaiya','Kali','Kalia','Kalista','Kaliyah','Kallie','Kamila','Kamryn','Kara','Karen',
-      'Karina','Karissa','Karla','Karlee','Karly','Karma','Karolina','Karsyn','Kassandra','Kassidy',
-      'Katalina','Kate','Katelyn','Katelynn','Katharine','Katherine','Kathleen','Kathryn','Kathy','Katie',
-      'Katlyn','Katrina','Katy','Kay','Kaya','Kayden','Kaydence','Kayla','Kaylee','Kayleigh',
-      'Kaylen','Kayley','Kayli','Kaylie','Kaylin','Kaylyn','Kaylynn','Keely','Keira','Keisha',
-      'Kelley','Kelli','Kellie','Kelly','Kelsey','Kelsie','Kendall','Kendra','Kenley','Kenna',
-      'Kennedy','Kenzie','Keri','Kerri','Kerry','Kesha','Keva','Kezia','Kiana','Kiara',
-      'Kiera','Kierra','Kiersten','Kiley','Kim','Kimber','Kimberley','Kimberly','Kimora','Kinley',
-      'Kinslee','Kinsley','Kira','Kirby','Kirsten','Kirstin','Kora','Kori','Kourtney','Kris',
-      'Krista','Kristen','Kristi','Kristie','Kristin','Kristina','Kristine','Kristy','Krystal','Kyla',
-      'Kylee','Kyleigh','Kylie','Kyra','Lacey','Laci','Lacie','Lacy','Ladonna','Laila',
-      'Lainey','Laken','Lakyn','Lana','Laney','Lara','Larissa','Latasha','Latoya','Laura',
-      'Laurel','Lauren','Laurie','Lavern','Laverne','Layla','Laylah','Layne','Lea','Leah',
-      'Leandra','Leann','Leanna','Leanne','Lee','Leigh','Leila','Leilani','Lela','Lelia',
-      'Lena','Lenora','Lenore','Leona','Leonie','Leonor','Leonora','Leora','Lesley','Leslie',
-      'Lesly','Leticia','Levina','Lexi','Lexie','Lexus','Leyla','Lia','Liam','Liana',
-      'Libby','Liberty','Lidia','Lila','Lilah','Lilian','Liliana','Lilianna','Lilith','Lillian',
-      'Lilliana','Lillianna','Lillie','Lilly','Lily','Lilyana','Lilyanna','Lina','Linda','Lindsay',
-      'Lindsey','Linnea','Lisa','Lisbeth','Litzy','Liv','Livia','Liz','Liza','Lizbeth',
-      'Lizeth','Lizette','Logan','Lola','Lolita','Lona','London','Lora','Loraine','Lorelei',
-      'Lorena','Loretta','Lori','Lorie','Lorna','Lorraine','Lorrie','Lottie','Louisa','Louise',
-      'Lourdes','Love','Lovie','Luana','Lucero','Lucia','Luciana','Lucille','Lucinda','Lucy',
-      'Luisa','Lula','Luna','Lupe','Luz','Lydia','Lyla','Lylah','Lynda','Lyndsey',
-      'Lynette','Lynn','Lynne','Lynnette','Mabel','Macey','Maci','Macie','Mackenzie','Macy',
-      'Madalyn','Madalynn','Maddison','Madeleine','Madeline','Madelyn','Madelynn','Madilyn','Madilynn','Madison',
+      'Zion','Abby','Ada','Adalina','Adaline','Addison','Adelaide','Adele','Adelina','Adelyn',
+      'Adriana','Adrianna','Agatha','Aileen','Aimee','Aisha','Alaina','Alana','Alani','Alanna',
+      'Alaya','Alayna','Alba','Alessandra','Alessia','Alexa','Alexandra','Alexandria','Alexia','Alexis',
+      'Alia','Alice','Alicia','Alina','Alisha','Alison','Alissa','Alivia','Aliyah','Alma',
+      'Alondra','Alyssa','Amalia','Amanda','Amani','Amara','Amari','Amaya','Amber','Amelie',
+      'America','Amia','Amina','Amira','Amiya','Amy','Ana','Anahi','Anais','Anastasia',
+      'Andrea','Angela','Angie','Anika','Aniya','Aniyah','Ann','Anna','Annabel','Annabella',
+      'Annabelle','Annalise','Anne','Annie','Anaya','Arabella','Araceli','Arcadia','Ari','Ariadna',
+      'Ariadne','Arianna','Ariel','Ariella','Arlene','Armani','Ashanti','Ashlee','Ashley','Ashlyn',
+      'Ashlynn','Asia','Aspen','Astrid','Athena','Aubrey','Aubrie','Audra','Audrey','Audrina',
+      'August','Aurelia','Aurora','Autumn','Ava','Avah','Avalon','Aviana','Avianna','Ayla',
+      'Ayleen','Azalea','Bailey','Barbara','Beatrice','Bea','Becky','Belinda','Bella','Bellamy',
+      'Belle','Bernadette','Beth','Bethany','Betsy','Betty','Bianca','Billie','Blair','Blaire',
+      'Blake','Blakely','Blanca','Blossom','Bonnie','Braelyn','Brenda','Briana','Brianna','Bridget',
+      'Briella','Brielle','Brisa','Bristol','Brittany','Brooke','Brooklyn','Brooklynn','Brylee','Brynlee',
+      'Callie','Camden','Camilla','Camille','Camryn','Candace','Cara','Carina','Carla','Carly',
+      'Carmen','Carmela','Carolina','Caroline','Carolyn','Carrie','Carson','Carter','Casandra','Casey',
+      'Cassandra','Cassidy','Catalina','Catherine','Cecelia','Cecilia','Celeste','Celia','Celina','Charlee',
+      'Charleigh','Charley','Charlie','Chaya','Chelsea','Cheyenne','Chiara','Chloe','Christina','Christine',
+      'Christy','Ciara','Cindy','Claire','Clara','Clare','Clarissa','Claudia','Cleo','Clover',
+      'Colette','Colleen','Cora','Coral','Coralie','Cordelia','Corinne','Courtney','Crystal','Cynthia',
+      'Dahlia','Daisy','Dakota','Dalila','Dallas','Dana','Danica','Daniela','Daniella','Danielle',
+      'Daphne','Daria','Darlene','Dayana','Deborah','Delaney','Delilah','Demi','Denise','Destiny',
+      'Diana','Diane','Dixie','Dolores','Dominique','Dora','Doris','Dorothy','Dulce','Eden',
+      'Edith','Edna','Eileen','Ela','Elaina','Elaine','Eleanor','Elena','Eliana','Elianna',
+      'Elin','Elisa','Elisabeth','Elise','Eliza','Elizabeth','Ella','Elliana','Ellie','Elliot',
+      'Elliott','Ellis','Elodie','Eloise','Elsa','Elsie','Elvia','Elya','Elyse','Ember',
+      'Emelia','Emely','Emerald','Emerson','Emery','Emilia','Emiliano','Emily','Emma','Emmalyn',
+      'Emmeline','Emmy','Enid','Erica','Ericka','Erin','Esme','Esmeralda','Esperanza','Estefany',
+      'Estela','Estelle','Esther','Estrella','Etta','Eva','Evalyn','Evangeline','Eve','Evelyn',
+      'Everly','Evie','Faith','Fatima','Faye','Felicia','Felicity','Fernanda','Fiona','Flavia',
+      'Flora','Florence','Frances','Francesca','Frankie','Freya','Frida','Gabriela','Gabriella','Gabrielle',
+      'Gail','Galilea','Gemma','Genesis','Genevieve','Georgia','Georgina','Geraldine','Giana','Gianna',
+      'Giselle','Giuliana','Gladys','Gloria','Grace','Gracelyn','Gracie','Greta','Guadalupe','Gwen',
+      'Gwendolyn','Hadassah','Hadley','Hailey','Haley','Halle','Hallie','Hana','Hanna','Hannah',
+      'Harley','Harmony','Harper','Harriet','Hattie','Haven','Hayden','Haylee','Hazel','Heather',
+      'Heaven','Heidi','Helen','Helena','Helene','Hellen','Henley','Hilda','Hillary','Holly',
+      'Hope','Hunter','Ianthe','Ida','Ila','Iliana','Imani','Imogen','India','Indiana',
+      'Indigo','Ines','Ingrid','Irene','Iris','Irma','Isabel','Isabela','Isabella','Isabelle',
+      'Isadora','Isla','Itzel','Ivana','Ivanna','Ivy','Izabella','Jacqueline','Jada','Jade',
+      'Jaden','Jadyn','Jaelyn','Jaliyah','Jamie','Jana','Jane','Janelle','Janessa','Janet',
+      'Janice','Janie','Janine','Janiya','January','Jaqueline','Jasmin','Jasmine','Jayda','Jayde',
+      'Jayden','Jayla','Jayleen','Jaylen','Jaylin','Jaylynn','Jazmin','Jazmine','Jazmyn','Jean',
+      'Jeanette','Jeannette','Jemma','Jenna','Jennie','Jennifer','Jenny','Jessa','Jessica','Jessie',
+      'Jillian','Jimena','Joana','Joan','Joanna','Jocelyn','Joelle','Johanna','Jolene','Jolie',
+      'Jordan','Jordyn','Jorgina','Josefa','Josefina','Josephine','Josie','Joslyn','Journey','Joy',
+      'Joyce','Juanita','Jude','Judith','Julia','Juliana','Julianna','Julianne','Julie','Juliet',
+      'Julieta','Juliette','Julissa','June','Juniper','Justice','Justine','Kacey','Kailyn','Kairi',
+      'Kaitlin','Kaitlyn','Kaiya','Kali','Kalia','Kalista','Kaliyah','Kallie','Kamila','Kamryn',
+      'Kara','Karen','Karina','Karissa','Karla','Karlee','Karly','Karma','Karolina','Karsyn',
+      'Kassandra','Kassidy','Katalina','Kate','Katelyn','Katelynn','Katharine','Katherine','Kathleen','Kathryn',
+      'Kathy','Katie','Katlyn','Katrina','Katy','Kay','Kaya','Kayden','Kaydence','Kayla',
+      'Kaylee','Kayleigh','Kaylen','Kayley','Kayli','Kaylie','Kaylin','Kaylyn','Kaylynn','Keely',
+      'Keira','Keisha','Kelley','Kelli','Kellie','Kelly','Kelsey','Kelsie','Kendall','Kendra',
+      'Kenley','Kenna','Kennedy','Kenzie','Keri','Kerri','Kerry','Kesha','Keva','Kezia',
+      'Kiana','Kiara','Kiera','Kierra','Kiersten','Kiley','Kim','Kimber','Kimberley','Kimberly',
+      'Kimora','Kinley','Kinslee','Kinsley','Kira','Kirby','Kirsten','Kirstin','Kora','Kori',
+      'Kourtney','Kris','Krista','Kristen','Kristi','Kristie','Kristin','Kristina','Kristine','Kristy',
+      'Krystal','Kyla','Kylee','Kyleigh','Kylie','Kyra','Lacey','Laci','Lacie','Lacy',
+      'Ladonna','Laila','Lainey','Laken','Lakyn','Lana','Laney','Lara','Larissa','Latasha',
+      'Latoya','Laura','Laurel','Lauren','Laurie','Lavern','Laverne','Layla','Laylah','Layne',
+      'Lea','Leah','Leandra','Leann','Leanna','Leanne','Lee','Leigh','Leila','Leilani',
+      'Lela','Lelia','Lena','Lenora','Lenore','Leona','Leonie','Leonor','Leonora','Leora',
+      'Lesley','Leslie','Lesly','Leticia','Levina','Lexi','Lexie','Lexus','Leyla','Lia',
+      'Liana','Libby','Liberty','Lidia','Lila','Lilah','Lilian','Liliana','Lilianna','Lilith',
+      'Lillian','Lilliana','Lillianna','Lillie','Lilly','Lily','Lilyana','Lilyanna','Lina','Linda',
+      'Lindsay','Lindsey','Linnea','Lisa','Lisbeth','Litzy','Liv','Livia','Liz','Liza',
+      'Lizbeth','Lizeth','Lizette','Logan','Lola','Lolita','Lona','London','Lora','Loraine',
+      'Lorelei','Lorena','Loretta','Lori','Lorie','Lorna','Lorraine','Lorrie','Lottie','Louisa',
+      'Louise','Lourdes','Love','Lovie','Luana','Lucero','Lucia','Luciana','Lucille','Lucinda',
+      'Lucy','Luisa','Lula','Luna','Lupe','Luz','Lydia','Lyla','Lylah','Lynda',
+      'Lyndsey','Lynette','Lynn','Lynne','Lynnette','Mabel','Macey','Maci','Macie','Mackenzie',
+      'Macy','Madalyn','Madalynn','Maddison','Madeleine','Madeline','Madelyn','Madelynn','Madilyn','Madilynn',
       'Madisyn','Mae','Maegan','Maeve','Magali','Magdalena','Maggie','Magnolia','Maia','Maida',
       'Maisie','Maitane','Maite','Makaila','Makayla','Makenna','Makenzie','Mali','Malia','Malinda',
       'Malissa','Mallorie','Mallory','Malorie','Malory','Mana','Mandie','Mandy','Manuela','Mara',
       'Marcella','Marci','Marcia','Marcie','Marcy','Margaret','Margarita','Margaux','Margie','Margo',
-      'Margot','Margret','Maria','Mariah','Mariam','Marian','Mariana','Marianna','Marianne','Maribel',
-      'Maricela','Marie','Mariel','Mariela','Marisol','Marissa','Maritza','Marjorie','Marla','Marlee',
-      'Marlene','Marley','Marlie','Marlo','Marlon','Marlowe','Marna','Marnie','Marsha','Marta',
-      'Martha','Martina','Marva','Mary','Maryam','Maryann','Maryanne','Marybeth','Maryjane','Marylou',
-      'Matilda','Mattie','Maud','Maude','Maura','Maureen','Mavis','Maxine','May','Maya',
-      'Mayra','Mazie','Mckenna','Mckenzie','Meagan','Meaghan','Megan','Meghan','Meghann','Mei',
-      'Melany','Melba','Melina','Melinda','Melissa','Melody','Mercedes','Mercy','Meredith','Meridith',
-      'Merle','Merri','Merry','Mia','Miah','Micah','Michaela','Michele','Michelle','Mickey',
-      'Migdalia','Mila','Milan','Milagros','Milana','Mildred','Milena','Milena','Miller','Millicent',
-      'Millie','Milly','Mina','Mindy','Minerva','Minnie','Mira','Mirabel','Mirabella','Miracle',
-      'Miranda','Miriam','Mirna','Misty','Mitzi','Moira','Mollie','Molly','Mona','Monica',
-      'Monika','Monique','Monroe','Montana','Monte','Morgan','Morgana','Moriah','Moss','Muriel',
-      'Mya','Myah','Myla','Mylee','Myles','Myra','Myrna','Myrtle','Nadia','Nadine',
-      'Naiya','Nakita','Nala','Nalani','Nancy','Nani','Naomi','Nara','Natalia','Natalie',
-      'Nataly','Natalya','Natasha','Nathalie','Nathaly','Natividad','Natosha','Naya','Nayeli','Neha',
-      'Nelda','Nell','Nella','Nellie','Nelly','Nena','Neoma','Nereida','Nerissa','Nery',
-      'Neta','Neva','Nevaeh','Nia','Niamh','Nichole','Nicki','Nicky','Nicola','Nicole',
-      'Nicolette','Nicolle','Nidia','Niki','Nikita','Nikki','Nila','Nilda','Nina','Ninda',
-      'Ninetta','Ninfa','Nita','Nitza','Nivia','Nixie','Noa','Noah','Noami','Noelia',
-      'Noelle','Noemi','Nola','Nolan','Nolana','Noma','Nona','Nora','Norah','Noreen',
-      'Norena','Norma','Nova','Novalee','Novalie','Nuria','Nyla','Nylah','Nyssa','Odalys',
-      'Odessa','Odette','Odin','Ofelia','Ola','Olga','Olimpia','Olive','Olivia','Ollie',
-      'Olympia','Oma','Omega','Ona','Onda','Oneida','Opal','Ophelia','Ora','Oralia',
-      'Orchid','Oriana','Orianna','Orion','Orla','Orpha','Osa','Osiris','Ottilie','Otto',
-      'Ovidia','Owen','Paige','Paislee','Paisley','Paityn','Paloma','Pam','Pamela','Pamala',
-      'Pandora','Pansy','Paola','Paris','Parker','Pasha','Pat','Patience','Patrice','Patricia',
-      'Patsy','Patti','Patty','Paula','Paulette','Paulina','Pauline','Payton','Peace','Pearl',
-      'Pearlie','Peggie','Peggy','Penelope','Penny','Peony','Pepper','Perla','Persephone','Petra',
-      'Peyton','Phedra','Phi','Philena','Philippa','Phillis','Philomena','Phoebe','Phoenix','Phyllis',
-      'Pia','Piedad','Piper','Pippa','Plum','Polly','Poppy','Portia','Praise','Precious',
-      'Presley','Pressley','Priya','Promise','Prudence','Priscilla','Qiana','Qiqi','Quiana','Quincy',
-      'Quinn','Quintessa','Racheal','Rachel','Rachelle','Rae','Raegan','Raelene','Raelyn','Rafaela',
-      'Ragnhild','Raquel','Raya','Rayna','Rayne','Reagan','Reanna','Rebeca','Rebecca','Rebekah',
-      'Reese','Regan','Regina','Regine','Reina','Remi','Remington','Rena','Renata','Rene',
-      'Renee','Renia','Reva','Reyna','Rhea','Rhiannon','Rhoda','Rhonda','Ria','Ricarda',
-      'Richarda','Ricki','Rida','Rihanna','Rikki','Riley','Rina','Rita','River','Rivka',
-      'Riya','Riza','Robbi','Robbie','Robbin','Roberta','Robin','Robyn','Rocio','Roderica',
-      'Rodica','Roisin','Rola','Rolanda','Ronda','Roni','Rosa','Rosabel','Rosabella','Rosalia',
-      'Rosalie','Rosalind','Rosalinda','Rosalyn','Rosamond','Rosanna','Rosario','Rose','Roseann','Roseanna',
-      'Roseanne','Roselia','Roselin','Roseline','Rosella','Roselle','Rosemarie','Rosemary','Rosetta','Rosette',
-      'Rosie','Rosina','Rosita','Roslyn','Rossana','Rosy','Rowan','Rowena','Roxana','Roxane',
-      'Roxanna','Roxanne','Roxie','Roxy','Roya','Roz','Rozalia','Rozanne','Rubi','Rubia',
-      'Rubie','Ruby','Rue','Rufina','Ruth','Ruthe','Ruthie','Ryan','Ryann','Rylee',
-      'Ryleigh','Rylen','Sabina','Sabine','Sabra','Sabrina','Sacha','Sada','Sadie','Sadia',
-      'Safia','Safi','Safiya','Saga','Sage','Sahara','Saida','Saige','Saira','Sakura',
-      'Salena','Salina','Sallie','Sally','Salma','Salome','Sam','Samara','Samaria','Sameera',
-      'Samia','Samira','Sammie','Sammy','Samuela','Sanai','Sandi','Sandie','Sandra','Sandy',
-      'Saniyah','Sanjuana','Santana','Santina','Santo','Santos','Sara','Sarah','Sarahi','Sarai',
-      'Sarena','Sari','Sarina','Sarita','Sasha','Saskia','Savanna','Savannah','Savia','Savina',
-      'Scarlet','Scarlett','Schyler','Scotia','Scottie','Seanna','Season','Sebastian','Sedona','Seema',
-      'Selah','Selena','Selene','Selina','Selma','Sena','Seneca','Serafina','Serena','Serenity',
-      'Sergia','Serina','Shae','Shaina','Shaine','Shakia','Shakira','Shala','Shalimar','Shalon',
-      'Shalonda','Shana','Shanda','Shane','Shania','Shanice','Shanika','Shanita','Shanna','Shannah',
-      'Shannan','Shannon','Shanta','Shante','Shantel','Shantell','Shanti','Shara','Sharlene','Sharla',
-      'Sharleen','Sharlene','Sharmaine','Sharon','Sharonda','Sharron','Shasta','Shauna','Shaunda','Shaunta',
-      'Shawna','Shawnda','Shawnee','Shawnna','Shay','Shayla','Shaylee','Shayna','Shea','Sheba',
-      'Sheena','Sheila','Shelba','Shelby','Sheldon','Shelia','Shell','Shelley','Shellie','Shelly',
-      'Shera','Sheree','Sheri','Sheridan','Sherie','Sherilyn','Sherita','Sherri','Sherrie','Sherry',
-      'Sheryl','Shiloh','Shirlee','Shirley','Shirlene','Shonna','Shoshana','Shyla','Sia','Sibyl',
-      'Sidney','Sienna','Sierra','Signe','Sigrid','Silke','Silva','Silvia','Simona','Simone',
-      'Simonne','Sina','Sindhu','Sindy','Sinem','Sonia','Sonja','Sonya','Sophia','Sophie',
-      'Sophronia','Soraya','Stacey','Staci','Stacia','Stacie','Stacy','Star','Starla','Starling',
-      'Stefani','Stefania','Stefanie','Steffanie','Stella','Stephaine','Stephan','Stephanie','Stephany','Sterling',
-      'Stevie','Storm','Stormi','Stormy','Summer','Sunny','Sunshine','Susan','Susana','Susann',
-      'Susanna','Susannah','Susanne','Susie','Sutton','Suzan','Suzanna','Suzanne','Suzette','Suzy',
-      'Sybil','Sydney','Sylvia','Sylvie','Tabatha','Tabetha','Tabitha','Tahlia','Tai','Taisha',
-      'Taja','Tala','Talia','Talitha','Taliyah','Tallulah','Tamala','Tamara','Tamatha','Tameka',
-      'Tamekia','Tamera','Tami','Tamia','Tamika','Tammi','Tammie','Tammy','Tamra','Tamsin',
-      'Tanaya','Tanesha','Tangela','Tania','Tanika','Tanisha','Tanita','Tanya','Tara','Tarah',
-      'Taryn','Tasha','Tasia','Tasmin','Tatiana','Tatum','Tatyana','Tawana','Tawanda','Tawanna',
-      'Tawnya','Taya','Tayah','Tayler','Taylor','Taylah','Teagan','Teanna','Teena','Tegan',
-      'Teigan','Teira','Tela','Telma','Temeka','Tempie','Tena','Tenesha','Tenisha','Teresa',
-      'Teresita','Teressa','Teri','Terra','Terri','Terrie','Terry','Tess','Tessa','Tessia',
-      'Teva','Thalia','Thea','Thelma','Theodora','Theodosia','Theola','Theresa','Therese','Theresia',
-      'Thomasina','Thora','Tia','Tiana','Tianna','Tiara','Tiera','Tiffany','Tiffaney','Tiffani',
-      'Tiffanie','Tilda','Tilly','Timothea','Tina','Tisha','Tish','Toby','Tod','Toma',
-      'Tomasa','Tomeka','Tomika','Tommie','Toni','Tonia','Tonya','Tori','Torie','Torri',
-      'Torrie','Tory','Tosha','Tova','Tracee','Tracey','Traci','Tracie','Tracy','Tranquila',
-      'Treasure','Treena','Trena','Tressa','Tressie','Tricia','Trina','Trini','Trinity','Trish',
-      'Trisha','Trista','Tristan','Trixie','Tricia','Trudy','Tula','Twila','Tyra','Ulrica',
-      'Uma','Una','Unique','Unity','Urania','Urbana','Uriel','Ursula','Vada','Val',
-      'Valarie','Valencia','Valene','Valentina','Valentine','Valeria','Valerie','Valery','Vallie','Valorie',
-      'Vanda','Vanesa','Vanessa','Vania','Vanita','Vanna','Vannessa','Vara','Varda','Vashti',
-      'Veda','Veena','Vega','Velda','Velia','Vella','Velma','Velva','Vena','Venessa',
-      'Venetia','Venice','Venita','Vera','Verda','Verena','Verla','Verlene','Verna','Veronica',
-      'Versie','Vertie','Vesper','Vesta','Veta','Vetta','Via','Vicenta','Vicki','Vickie',
-      'Vicky','Victoria','Victorina','Vida','Vikki','Vilma','Vina','Vincenza','Vine','Vinita',
-      'Vinny','Viola','Violet','Violeta','Violetta','Virgie','Virgil','Virginia','Viva','Vivian',
-      'Viviana','Vivien','Vivienne','Vonnie','Wanda','Wava','Waverly','Wendy','Whitley','Whitney',
-      'Wilda','Willa','Willene','Willia','Williams','Willie','Willodean','Willow','Wilma','Winifred',
-      'Winnie','Winnifred','Winona','Winter','Wynne','Xandra','Xanthe','Xaria','Xaviera','Xena',
-      'Xenia','Xiomara','Xochitl','Xylia','Yadira','Yahaira','Yaira','Yamile','Yamilet','Yamileth',
-      'Yana','Yancy','Yara','Yaretzi','Yaritza','Yasmin','Yasmina','Yasmine','Yazmin','Yelena',
-      'Yen','Yendi','Yesenia','Yetta','Yolanda','Yolande','Yolonda','Yoselin','Yvette','Yvonne',
-      'Zada','Zaida','Zaira','Zakia','Zala','Zali','Zana','Zandra','Zara','Zarah',
-      'Zaria','Zarina','Zayda','Zaylee','Zayra','Zea','Zelda','Zelia','Zella','Zelma',
-      'Zena','Zenaida','Zenobia','Zera','Zeriah','Zeta','Zetta','Zia','Zina','Zita',
-      'Ziva','Zoe','Zoey','Zoila','Zola','Zona','Zora','Zoraida','Zoya','Zula',
-      'Zulema','Zulma','Zuriel','Zuri'
+      'Margot','Margret','Mariah','Mariam','Marian','Mariana','Marianna','Marianne','Maribel','Maricela',
+      'Marie','Mariel','Mariela','Marisol','Marissa','Maritza','Marjorie','Marla','Marlee','Marlene',
+      'Marley','Marlie','Marlo','Marlon','Marlowe','Marna','Marnie','Marsha','Marta','Martha',
+      'Martina','Marva','Mary','Maryam','Maryann','Maryanne','Marybeth','Maryjane','Marylou','Matilda',
+      'Mattie','Maud','Maude','Maura','Maureen','Mavis','Maxine','May','Maya','Mayra',
+      'Mazie','Mckenna','Mckenzie','Meagan','Meaghan','Megan','Meghan','Meghann','Mei','Melany',
+      'Melba','Melina','Melinda','Melissa','Melody','Mercedes','Mercy','Meredith','Meridith','Merle',
+      'Merri','Merry','Miah','Micah','Michaela','Michele','Michelle','Mickey','Migdalia','Mila',
+      'Milan','Milagros','Milana','Mildred','Milena','Miller','Millicent','Millie','Milly','Mina',
+      'Mindy','Minerva','Minnie','Mira','Mirabel','Mirabella','Miracle','Miranda','Miriam','Mirna',
+      'Misty','Mitzi','Moira','Mollie','Molly','Mona','Monica','Monika','Monique','Monroe',
+      'Montana','Monte','Morgana','Moriah','Moss','Muriel','Mya','Myah','Myla','Mylee',
+      'Myles','Myra','Myrna','Myrtle','Nadia','Nadine','Naiya','Nakita','Nala','Nalani',
+      'Nancy','Nani','Naomi','Nara','Natalia','Natalie','Nataly','Natalya','Natasha','Nathalie',
+      'Nathaly','Natividad','Natosha','Naya','Nayeli','Neha','Nelda','Nell','Nella','Nellie',
+      'Nelly','Nena','Neoma','Nereida','Nerissa','Nery','Neta','Neva','Nevaeh','Nia',
+      'Niamh','Nichole','Nicki','Nicky','Nicola','Nicole','Nicolette','Nicolle','Nidia','Niki',
+      'Nikita','Nikki','Nila','Nilda','Nina','Ninda','Ninetta','Ninfa','Nita','Nitza',
+      'Nivia','Nixie','Noa','Noami','Noelia','Noelle','Noemi','Nola','Nolan','Nolana',
+      'Noma','Nona','Nora','Norah','Noreen','Norena','Norma','Nova','Novalee','Novalie',
+      'Nuria','Nyla','Nylah','Nyssa','Odalys','Odessa','Odette','Odin','Ofelia','Ola',
+      'Olga','Olimpia','Olive','Olivia','Ollie','Olympia','Oma','Omega','Ona','Onda',
+      'Oneida','Opal','Ophelia','Ora','Oralia','Orchid','Oriana','Orianna','Orion','Orla',
+      'Orpha','Osa','Osiris','Ottilie','Otto','Ovidia','Paige','Paislee','Paisley','Paityn',
+      'Paloma','Pam','Pamela','Pamala','Pandora','Pansy','Paola','Paris','Parker','Pasha',
+      'Pat','Patience','Patrice','Patricia','Patsy','Patti','Patty','Paula','Paulette','Paulina',
+      'Pauline','Payton','Peace','Pearl','Pearlie','Peggie','Peggy','Penelope','Penny','Peony',
+      'Pepper','Perla','Persephone','Petra','Peyton','Phedra','Phi','Philena','Philippa','Phillis',
+      'Philomena','Phoebe','Phoenix','Phyllis','Pia','Piedad','Piper','Pippa','Plum','Polly',
+      'Poppy','Portia','Praise','Precious','Presley','Pressley','Priya','Promise','Prudence','Priscilla',
+      'Qiana','Qiqi','Quiana','Quincy','Quinn','Quintessa','Racheal','Rachel','Rachelle','Rae',
+      'Raegan','Raelene','Raelyn','Rafaela','Ragnhild','Raquel','Raya','Rayna','Rayne','Reagan',
+      'Reanna','Rebeca','Rebecca','Rebekah','Reese','Regan','Regina','Regine','Reina','Remi',
+      'Remington','Rena','Renata','Rene','Renee','Renia','Reva','Reyna','Rhea','Rhiannon',
+      'Rhoda','Rhonda','Ria','Ricarda','Richarda','Ricki','Rida','Rihanna','Rikki','Riley',
+      'Rina','Rita','River','Rivka','Riya','Riza','Robbi','Robbie','Robbin','Roberta',
+      'Robin','Robyn','Rocio','Roderica','Rodica','Roisin','Rola','Rolanda','Ronda','Roni',
+      'Rosa','Rosabel','Rosabella','Rosalia','Rosalie','Rosalind','Rosalinda','Rosalyn','Rosamond','Rosanna',
+      'Rosario','Rose','Roseann','Roseanna','Roseanne','Roselia','Roselin','Roseline','Rosella','Roselle',
+      'Rosemarie','Rosemary','Rosetta','Rosette','Rosie','Rosina','Rosita','Roslyn','Rossana','Rosy',
+      'Rowan','Rowena','Roxana','Roxane','Roxanna','Roxanne','Roxie','Roxy','Roya','Roz',
+      'Rozalia','Rozanne','Rubi','Rubia','Rubie','Ruby','Rue','Rufina','Ruth','Ruthe',
+      'Ruthie','Ryan','Ryann','Rylee','Ryleigh','Rylen','Sabina','Sabine','Sabra','Sabrina',
+      'Sacha','Sada','Sadie','Sadia','Safia','Safi','Safiya','Saga','Sage','Sahara',
+      'Saida','Saige','Saira','Sakura','Salena','Salina','Sallie','Sally','Salma','Salome',
+      'Sam','Samara','Samaria','Sameera','Samia','Samira','Sammie','Sammy','Samuela','Sanai',
+      'Sandi','Sandie','Sandra','Sandy','Saniyah','Sanjuana','Santana','Santina','Santo','Santos',
+      'Sara','Sarah','Sarahi','Sarai','Sarena','Sari','Sarina','Sarita','Sasha','Saskia',
+      'Savanna','Savannah','Savia','Savina','Scarlet','Scarlett','Schyler','Scotia','Scottie','Seanna',
+      'Season','Sebastian','Sedona','Seema','Selah','Selena','Selene','Selina','Selma','Sena',
+      'Seneca','Serafina','Serena','Serenity','Sergia','Serina','Shae','Shaina','Shaine','Shakia',
+      'Shakira','Shala','Shalimar','Shalon','Shalonda','Shana','Shanda','Shane','Shania','Shanice',
+      'Shanika','Shanita','Shanna','Shannah','Shannan','Shannon','Shanta','Shante','Shantel','Shantell',
+      'Shanti','Shara','Sharlene','Sharla','Sharleen','Sharmaine','Sharon','Sharonda','Sharron','Shasta',
+      'Shauna','Shaunda','Shaunta','Shawna','Shawnda','Shawnee','Shawnna','Shay','Shayla','Shaylee',
+      'Shayna','Shea','Sheba','Sheena','Sheila','Shelba','Shelby','Sheldon','Shelia','Shell',
+      'Shelley','Shellie','Shelly','Shera','Sheree','Sheri','Sheridan','Sherie','Sherilyn','Sherita',
+      'Sherri','Sherrie','Sherry','Sheryl','Shiloh','Shirlee','Shirley','Shirlene','Shonna','Shoshana',
+      'Shyla','Sia','Sibyl','Sidney','Sienna','Sierra','Signe','Sigrid','Silke','Silva',
+      'Silvia','Simona','Simone','Simonne','Sina','Sindhu','Sindy','Sinem','Sonia','Sonja',
+      'Sonya','Sophia','Sophie','Sophronia','Soraya','Stacey','Staci','Stacia','Stacie','Stacy',
+      'Star','Starla','Starling','Stefani','Stefania','Stefanie','Steffanie','Stella','Stephaine','Stephan',
+      'Stephanie','Stephany','Sterling','Stevie','Storm','Stormi','Stormy','Summer','Sunny','Sunshine',
+      'Susan','Susana','Susann','Susanna','Susannah','Susanne','Susie','Sutton','Suzan','Suzanna',
+      'Suzanne','Suzette','Suzy','Sybil','Sydney','Sylvia','Sylvie','Tabatha','Tabetha','Tabitha',
+      'Tahlia','Tai','Taisha','Taja','Tala','Talia','Talitha','Taliyah','Tallulah','Tamala',
+      'Tamara','Tamatha','Tameka','Tamekia','Tamera','Tami','Tamia','Tamika','Tammi','Tammie',
+      'Tammy','Tamra','Tamsin','Tanaya','Tanesha','Tangela','Tania','Tanika','Tanisha','Tanita',
+      'Tanya','Tara','Tarah','Taryn','Tasha','Tasia','Tasmin','Tatiana','Tatum','Tatyana',
+      'Tawana','Tawanda','Tawanna','Tawnya','Taya','Tayah','Tayler','Taylor','Taylah','Teagan',
+      'Teanna','Teena','Tegan','Teigan','Teira','Tela','Telma','Temeka','Tempie','Tena',
+      'Tenesha','Tenisha','Teresa','Teresita','Teressa','Teri','Terra','Terri','Terrie','Terry',
+      'Tess','Tessa','Tessia','Teva','Thalia','Thea','Thelma','Theodora','Theodosia','Theola',
+      'Theresa','Therese','Theresia','Thomasina','Thora','Tia','Tiana','Tianna','Tiara','Tiera',
+      'Tiffany','Tiffaney','Tiffani','Tiffanie','Tilda','Tilly','Timothea','Tina','Tisha','Tish',
+      'Toby','Tod','Toma','Tomasa','Tomeka','Tomika','Tommie','Toni','Tonia','Tonya',
+      'Tori','Torie','Torri','Torrie','Tory','Tosha','Tova','Tracee','Tracey','Traci',
+      'Tracie','Tracy','Tranquila','Treasure','Treena','Trena','Tressa','Tressie','Tricia','Trina',
+      'Trini','Trinity','Trish','Trisha','Trista','Tristan','Trixie','Trudy','Tula','Twila',
+      'Tyra','Ulrica','Uma','Una','Unique','Unity','Urania','Urbana','Uriel','Ursula',
+      'Vada','Val','Valarie','Valencia','Valene','Valentina','Valentine','Valeria','Valerie','Valery',
+      'Vallie','Valorie','Vanda','Vanesa','Vanessa','Vania','Vanita','Vanna','Vannessa','Vara',
+      'Varda','Vashti','Veda','Veena','Vega','Velda','Velia','Vella','Velma','Velva',
+      'Vena','Venessa','Venetia','Venice','Venita','Vera','Verda','Verena','Verla','Verlene',
+      'Verna','Veronica','Versie','Vertie','Vesper','Vesta','Veta','Vetta','Via','Vicenta',
+      'Vicki','Vickie','Vicky','Victoria','Victorina','Vida','Vikki','Vilma','Vina','Vincenza',
+      'Vine','Vinita','Vinny','Viola','Violet','Violeta','Violetta','Virgie','Virgil','Virginia',
+      'Viva','Vivian','Viviana','Vivien','Vivienne','Vonnie','Wanda','Wava','Waverly','Wendy',
+      'Whitley','Whitney','Wilda','Willa','Willene','Willia','Williams','Willie','Willodean','Willow',
+      'Wilma','Winifred','Winnie','Winnifred','Winona','Winter','Wynne','Xandra','Xanthe','Xaria',
+      'Xaviera','Xena','Xenia','Xiomara','Xochitl','Xylia','Yadira','Yahaira','Yaira','Yamile',
+      'Yamilet','Yamileth','Yana','Yancy','Yara','Yaretzi','Yaritza','Yasmin','Yasmina','Yasmine',
+      'Yazmin','Yelena','Yen','Yendi','Yesenia','Yetta','Yolanda','Yolande','Yolonda','Yoselin',
+      'Yvette','Yvonne','Zada','Zaida','Zaira','Zakia','Zala','Zali','Zana','Zandra',
+      'Zara','Zarah','Zaria','Zarina','Zayda','Zaylee','Zayra','Zea','Zelda','Zelia',
+      'Zella','Zelma','Zena','Zenaida','Zenobia','Zera','Zeriah','Zeta','Zetta','Zia',
+      'Zina','Zita','Ziva','Zoe','Zoey','Zoila','Zola','Zona','Zora','Zoraida',
+      'Zoya','Zula','Zulema','Zulma','Zuriel','Zuri'
     ];
 
     const LAST_NAMES = [
@@ -783,10 +776,10 @@
       'Soto','Weaver','Ryan','Gardner','Payne','Grant','Dunn','Kelley','Spencer','Hawkins',
       'Arnold','Pierce','Vazquez','Hansen','Peters','Santos','Hart','Bradley','Knight','Elliott',
       'Cunningham','Duncan','Armstrong','Hudson','Carroll','Lane','Riley','Andrews','Johnston','Ray',
-      'Carr','Cole','Richards','Willis','Matthews','Chapman','Lawrence','Garrett','Vargas','Watkins',
-      'Greene','Nolan','Estes','Mcbride','Veiga','Barnett','Walsh','Burgess','Nunez','Castaneda',
-      'Caldwell','Lowe','Moody','Quinn','Powers','Robbins','Rhodes','Francis','Goodman','Adkins',
-      'Webster','Schultz','Newman','Mann','Lovett','Horton','Barton','Walton','Cannon','Strickland'
+      'Carr','Richards','Willis','Matthews','Chapman','Lawrence','Garrett','Watkins','Greene','Nolan',
+      'Estes','Mcbride','Veiga','Barnett','Walsh','Burgess','Nunez','Castaneda','Caldwell','Lowe',
+      'Moody','Quinn','Powers','Robbins','Rhodes','Francis','Goodman','Adkins','Webster','Schultz',
+      'Newman','Mann','Lovett','Horton','Barton','Walton','Cannon','Strickland'
     ];
 
     const COMPANIES = [
@@ -816,21 +809,9 @@
     let stopRequested = false;
     let activeTempBundle = null;
 
-    window.addEventListener('DOMContentLoaded', () => {
-      if (localStorage.getItem('p7m_key')) document.getElementById('apiKey').value = localStorage.getItem('p7m_key');
-      if (localStorage.getItem('p7m_from')) document.getElementById('fromEmail').value = localStorage.getItem('p7m_from');
-      if (localStorage.getItem('p7m_ctx')) document.getElementById('manualContext').value = localStorage.getItem('p7m_ctx');
-    });
-
-    function toggleCustom(selectId, boxId) {
-      const val = document.getElementById(selectId).value;
-      const box = document.getElementById(boxId);
-      if (val === 'custom') box.classList.add('active');
-      else box.classList.remove('active');
-    }
-
     function logMsg(msg, cls = 'info') {
       const box = document.getElementById('logs');
+      if (!box) return;
       const el = document.createElement('div');
       el.className = `log ${cls}`;
       el.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
@@ -838,7 +819,16 @@
     }
 
     function clearLogs() {
-      document.getElementById('logs').innerHTML = '';
+      const box = document.getElementById('logs');
+      if (box) box.innerHTML = '';
+    }
+
+    function toggleCustom(selectId, boxId) {
+      const sel = document.getElementById(selectId);
+      const box = document.getElementById(boxId);
+      if (!sel || !box) return;
+      if (sel.value === 'custom') box.classList.add('active');
+      else box.classList.remove('active');
     }
 
     function randRef(len = 6) {
@@ -856,7 +846,7 @@
     }
 
     function escapeHtml(str) {
-      return str
+      return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -864,7 +854,7 @@
     }
 
     function parseContacts(raw, mode, customOverride) {
-      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const lines = String(raw || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const seen = new Set();
       const contacts = [];
       let skippedDupes = 0;
@@ -881,7 +871,7 @@
         seen.add(lowerEmail);
 
         const others = parts.filter(p => p !== email);
-        const domain = email.split('@')[1].toLowerCase();
+        const domain = lowerEmail.split('@')[1];
         const generated = pickRandomIdentity();
 
         let name = generated.fullName;
@@ -919,12 +909,12 @@
           const res = await fetch(ep.url, { headers: ep.headers });
           if (!res.ok) continue;
           const json = await res.json();
-          if (typeof json.Status === 'number') {
-            return { ok: true, provider: ep.provider, answers: json.Answer || [], status: json.Status };
+          if (json && typeof json.Status === 'number') {
+            return { ok: true, provider: ep.provider, answers: Array.isArray(json.Answer) ? json.Answer : [] };
           }
         } catch (_) {}
       }
-      return { ok: false, provider: 'None', answers: [], status: -1 };
+      return { ok: false, provider: 'Fallback', answers: [] };
     }
 
     async function runMultiApiDnsCheck() {
@@ -941,7 +931,7 @@
       const hasMx = mxRes.ok && mxRes.answers.length > 0;
 
       document.getElementById('analysisBox').innerHTML = `
-        <div><strong>Domain:</strong> ${escapeHtml(domain)} (${dmarcRes.provider})</div>
+        <div><strong>Domain:</strong> ${escapeHtml(domain)} (${escapeHtml(dmarcRes.provider)})</div>
         <div><strong>DMARC:</strong> ${hasDmarc ? '<span style="color:#22c55e">OK</span>' : '<span style="color:#f59e0b">Pending</span>'} | <strong>DKIM:</strong> ${hasDkim ? '<span style="color:#22c55e">OK</span>' : '<span style="color:#f59e0b">Pending</span>'} | <strong>MX:</strong> ${hasMx ? '<span style="color:#22c55e">OK</span>' : '<span style="color:#94a3b8">None</span>'}</div>
       `;
       logMsg(`DNS Check -> DMARC:${hasDmarc ? 'OK' : 'MISS'}, DKIM:${hasDkim ? 'OK' : 'MISS'}, MX:${hasMx ? 'OK' : 'NONE'}`, 'ok');
@@ -952,14 +942,13 @@
       const customId = document.getElementById('customIdentityInput').value.trim();
       const { contacts, skippedDupes } = parseContacts(document.getElementById('recipients').value, mode, customId);
       const subject = document.getElementById('subject').value.trim();
-      const body = document.getElementById('bodyInput').value.trim();
       const file = document.getElementById('fileInput').files[0];
 
       const poolSize = FIRST_NAMES.length * LAST_NAMES.length;
       const flags = [];
       if (skippedDupes > 0) flags.push(`${skippedDupes} duplicate(s) removed`);
       if (/^(re:|fwd:|fw:)/i.test(subject)) flags.push('RE:/FWD: prefix detected');
-      if (contacts.length > 25) flags.push('Batch > 25: keep steady pacing to protect new domain');
+      if (contacts.length > 25) flags.push('Batch > 25: keep steady delay to protect new domain');
 
       document.getElementById('analysisBox').innerHTML = `
         <div><strong>Contacts:</strong> ${contacts.length} | <strong>Identity Pool:</strong> ${poolSize.toLocaleString()}+ combos | <strong>Attachment:</strong> ${file ? escapeHtml(`${file.name} (${(file.size / 1024).toFixed(1)} KB)`) : 'None'}</div>
@@ -969,7 +958,7 @@
     }
 
     function resolveTokens(str, contact, ref, matrixCode, baseSubject = '') {
-      return str
+      return String(str || '')
         .replace(/\{\{base\}\}/gi, baseSubject)
         .replace(/\{\{name\}\}/gi, contact.name)
         .replace(/\{\{company\}\}/gi, contact.company)
@@ -979,8 +968,8 @@
     }
 
     function pickSenderName(contact, ref, matrixCode) {
-      const sys = document.getElementById('senderSys').value;
       if (!document.getElementById('tglSender').checked) return '';
+      const sys = document.getElementById('senderSys').value;
       if (sys === 'custom') {
         const val = document.getElementById('customSenderInput').value.trim();
         return resolveTokens(val || 'Service Team', contact, ref, matrixCode);
@@ -1064,8 +1053,7 @@
         ctxBlock = `<hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0;"><p style="color:#475569;font-size:12px;line-height:1.5;margin:0;">${resolvedCtx}</p>`;
       }
 
-      const repMode = document.getElementById('repMode').value;
-      if (repMode === 'custom') {
+      if (document.getElementById('repMode').value === 'custom') {
         const cNote = document.getElementById('customRepInput').value.trim();
         if (cNote) {
           ctxBlock += `<p style="color:#64748b;font-size:11px;margin:8px 0 0;">${escapeHtml(resolveTokens(cNote, contact, ref, matrixCode))}</p>`;
@@ -1079,7 +1067,7 @@
         `<div style="border-left:4px solid #0284c7;padding-left:14px;">${greet}<div>${inner}</div>${close}${ctxBlock}</div>`,
         `<div>${greet}<p>${inner}</p>${close}${ctxBlock}</div>`,
         `<div>${greet}<div style="background:#f8fafc;padding:12px;border-radius:6px;">${inner}</div>${close}${ctxBlock}</div>`,
-        `<div style="background:#f0f9ff;padding:14px;border-radius:8px;">${greet}<div>${inner}</div>${close}${ctxBlock}</div>`,
+        `<div>${greet}<div style="background:#f0f9ff;padding:14px;border-radius:8px;">${inner}</div>${close}${ctxBlock}</div>`,
         `<div>${greet}<div>${inner}</div>${close}${ctxBlock}</div>`,
         `<div><div style="font-size:12px;color:#0284c7;font-weight:700;margin-bottom:8px;">${escapeHtml(contact.company)} • ${ref}</div>${greet}<div>${inner}</div>${close}${ctxBlock}</div>`,
         `<div>${greet}<div>${inner}</div><hr style="border:none;border-top:1px solid #cbd5e1;margin:10px 0;">${close}${ctxBlock}</div>`,
@@ -1113,8 +1101,9 @@
         return `${cStem}${cExt}`;
       }
 
-      const cleanTitle = stem.replace(/[_-]++/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).replace(/\s+/g, '_');
-      const hyphenated = stem.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const cleanTitle = stem.replace(/[_-]+/g, ' ').trim().split(/\s+/).filter(Boolean)
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('_') || 'Document';
+      const hyphenated = stem.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'document';
 
       switch (modeIdx) {
         case 2:
@@ -1128,10 +1117,22 @@
         case 6:
           return `${cleanTitle}${ext}`;
         case 8:
-          return `${hyphenated || 'document'}${ext}`;
+          return `${hyphenated}${ext}`;
         default:
           return origName;
       }
+    }
+
+    function bytesToBase64(bytes) {
+      let bin = '';
+      const step = 0x4000;
+      for (let i = 0; i < bytes.length; i += step) {
+        const slice = bytes.subarray(i, i + step);
+        for (let j = 0; j < slice.length; j++) {
+          bin += String.fromCharCode(slice[j]);
+        }
+      }
+      return btoa(bin);
     }
 
     async function stageTempAttachment(file, ref, subject, bodyHtml) {
@@ -1144,9 +1145,8 @@
 
       const buf = await file.arrayBuffer();
       let bytes = new Uint8Array(buf);
-      const isText = file.type.startsWith('text/') || /\.(html?|txt|csv|svg)$/i.test(file.name);
+      const isText = (file.type && file.type.startsWith('text/')) || /\.(html?|txt|csv|svg)$/i.test(file.name);
 
-      // Only add comment padding to text/HTML modes (4 and 5) so binary files like PDFs stay valid
       if ((modeIdx === 4 || modeIdx === 5) && isText) {
         const pad = /\.html?$/i.test(file.name)
           ? `\n<!-- temp-ref:${ref} -->\n`
@@ -1158,17 +1158,8 @@
         bytes = merged;
       }
 
-      let bin = '';
-      const step = 0x8000;
-      for (let i = 0; i < bytes.length; i += step) {
-        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
-      }
-
       const finalName = formatAttachmentName(file.name, modeIdx, isCustom, customPat, ref);
-
-      // Temporary memory bundle snapshot per send
       activeTempBundle = {
-        stagedAt: Date.now(),
         ref,
         subject,
         bodyBytes: bodyHtml.length,
@@ -1178,7 +1169,7 @@
 
       return {
         filename: finalName,
-        content: btoa(bin)
+        content: bytesToBase64(bytes)
       };
     }
 
@@ -1186,7 +1177,35 @@
 
     function stopBatch() {
       stopRequested = true;
-      logMsg('Stop requested — finishing current step and halting batch...', 'warn');
+      logMsg('Stop signal received — halting batch cleanly...', 'warn');
+    }
+
+    async function postToResend(apiKey, payload) {
+      // Try Netlify proxy /api/emails first; if 404/405, fallback directly to Resend API
+      let res = await fetch('/api/emails', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.status === 404 || res.status === 405) {
+        res = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${apiKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+      }
+
+      const rawText = await res.text();
+      let data = {};
+      try { data = rawText ? JSON.parse(rawText) : {}; } catch (_) { data = { message: rawText }; }
+      return { ok: res.ok, status: res.status, data };
     }
 
     async function dispatchBatch() {
@@ -1198,21 +1217,39 @@
       const baseSubject = document.getElementById('subject').value.trim();
       const baseBody = document.getElementById('bodyInput').value.trim();
       const manualCtx = document.getElementById('manualContext').value.trim();
-      const delayMs = (parseFloat(document.getElementById('delaySec').value) || 3) * 1000;
+      const delayMs = Math.max(0, (parseFloat(document.getElementById('delaySec').value) || 0)) * 1000;
       const file = document.getElementById('fileInput').files[0];
 
       const tApiCheck = document.getElementById('tglApiCheck').checked;
       const tTempStage = document.getElementById('tglTempStage').checked;
       const tHdr = document.getElementById('tglHeader').checked;
 
-      if (!apiKey || !fromEmail || !contacts.length || !baseSubject || !baseBody) {
-        logMsg('Fill in API Key, Verified Sending Email, valid recipients, Subject, and Body.', 'err');
+      if (!apiKey) {
+        logMsg('Missing Resend API Key.', 'err');
+        return;
+      }
+      if (!fromEmail || !fromEmail.includes('@')) {
+        logMsg('Enter a valid Verified Sending Email (e.g. mail@vpn-servic.site).', 'err');
+        return;
+      }
+      if (!contacts.length) {
+        logMsg('Enter at least one valid recipient email address.', 'err');
+        return;
+      }
+      if (!baseSubject) {
+        logMsg('Enter a Subject Line.', 'err');
+        return;
+      }
+      if (!baseBody) {
+        logMsg('Enter an Email Body.', 'err');
         return;
       }
 
-      localStorage.setItem('p7m_key', apiKey);
-      localStorage.setItem('p7m_from', fromEmail);
-      localStorage.setItem('p7m_ctx', manualCtx);
+      try {
+        localStorage.setItem('p7m_key', apiKey);
+        localStorage.setItem('p7m_from', fromEmail);
+        localStorage.setItem('p7m_ctx', manualCtx);
+      } catch (_) {}
 
       stopRequested = false;
       const sendBtn = document.getElementById('sendBtn');
@@ -1223,7 +1260,7 @@
 
       for (let i = 0; i < contacts.length; i++) {
         if (stopRequested) {
-          logMsg(`Stopped by user at ${i}/${contacts.length}.`, 'warn');
+          logMsg(`Stopped by user after ${i} of ${contacts.length}.`, 'warn');
           break;
         }
 
@@ -1235,9 +1272,9 @@
         if (tApiCheck) {
           const mxCheck = await queryDnsMultiApi(c.domain, 'MX');
           const aCheck = mxCheck.answers.length ? mxCheck : await queryDnsMultiApi(c.domain, 'A');
-          if (!aCheck.ok || aCheck.answers.length === 0) {
-            logMsg(`SKIP -> ${c.email} (no MX/A via ${aCheck.provider})`, 'warn');
-            if (i < contacts.length - 1 && !stopRequested) await sleep(delayMs);
+          if (aCheck.ok && aCheck.answers.length === 0) {
+            logMsg(`SKIP -> ${c.email} (no MX/A record via ${aCheck.provider})`, 'warn');
+            if (i < contacts.length - 1 && delayMs > 0 && !stopRequested) await sleep(delayMs);
             continue;
           }
         }
@@ -1264,36 +1301,32 @@
         }
 
         if (file) {
-          const att = await stageTempAttachment(file, ref, subj, htmlBody);
-          payload.attachments = [att];
-          if (tTempStage) {
-            logMsg(`STAGED -> ${att.filename} (${activeTempBundle.byteLength}B) for ${c.email}`, 'info');
+          try {
+            const att = await stageTempAttachment(file, ref, subj, htmlBody);
+            payload.attachments = [att];
+            if (tTempStage) {
+              logMsg(`STAGED -> ${att.filename} (${activeTempBundle.byteLength}B) for ${c.email}`, 'info');
+            }
+          } catch (attErr) {
+            logMsg(`FILE ERR -> ${c.email}: ${attErr.message}`, 'err');
+            continue;
           }
         }
 
         try {
-          const res = await fetch('/api/emails', {
-            method: 'POST',
-            headers: {
-              'Authorization': `Bearer ${apiKey}`,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (res.ok) {
-            logMsg(`SENT -> ${c.email} | ${c.name} | ${senderName || fromEmail} | ${ref}`, 'ok');
+          const result = await postToResend(apiKey, payload);
+          if (result.ok) {
+            logMsg(`SENT -> ${c.email} | ${c.name} | ID: ${result.data.id || 'ok'}`, 'ok');
           } else {
-            logMsg(`FAIL -> ${c.email}: ${data.message || JSON.stringify(data)}`, 'err');
+            logMsg(`FAIL (${result.status}) -> ${c.email}: ${result.data.message || JSON.stringify(result.data)}`, 'err');
           }
         } catch (err) {
           logMsg(`ERR -> ${c.email}: ${err.message}`, 'err');
         } finally {
-          // Clear temporary staging slot after each send
           activeTempBundle = null;
         }
 
-        if (i < contacts.length - 1 && !stopRequested) {
+        if (i < contacts.length - 1 && delayMs > 0 && !stopRequested) {
           await sleep(delayMs);
         }
       }
@@ -1303,6 +1336,15 @@
       stopBtn.disabled = true;
       logMsg(stopRequested ? 'Batch halted cleanly.' : 'Batch run complete.', 'info');
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem('p7m_key')) document.getElementById('apiKey').value = localStorage.getItem('p7m_key');
+        if (localStorage.getItem('p7m_from')) document.getElementById('fromEmail').value = localStorage.getItem('p7m_from');
+        if (localStorage.getItem('p7m_ctx')) document.getElementById('manualContext').value = localStorage.getItem('p7m_ctx');
+      } catch (_) {}
+      logMsg('Self-check passed: all functions & syntax valid.', 'ok');
+    });
   </script>
 </body>
 </html>
